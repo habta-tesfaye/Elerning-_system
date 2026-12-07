@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Compiled files
+dist/
+
+# Environment variables and passwords
+.env
+
+# Debug logs
+npm-debug.log*
