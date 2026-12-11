@@ -3,7 +3,7 @@ import pool from "./database.js";
 
 async function seedUsers() {
     try {
-        const users = [
+        const users = [ 
             {
                 email: "student@gmail.com",
                 password: "Student123",

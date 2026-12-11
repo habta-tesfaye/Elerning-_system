@@ -1,4 +1,5 @@
 import { useState } from "react";
+import {  useNavigate} from "react-router-dom";;
 import api from "../services/api";
 import type { LoginData, AuthResponse } from "../types/auth.types";
 
@@ -7,7 +8,8 @@ interface LoginPageProps {
 }
 
 function LoginPage({ onSwitchToRegister }: LoginPageProps) {
-
+      
+    const navigate = useNavigate();
     // Store email and password
     const [formData, setFormData] = useState<LoginData>({
         email: "",
@@ -47,9 +49,21 @@ function LoginPage({ onSwitchToRegister }: LoginPageProps) {
                 response.data.token
             );
 
-            setMessage("Login successful!");
+          const role = response.data.user.role;
+          if(role=== "student"){
+            navigate("/student/dashboard");
+          }
+          else if(role=== "teacher"){
+            navigate("/teacher/dashborad")
+          }
 
-            console.log("Logged-in user:", response.data.user);
+          else if(role==="admin"){
+            navigate("/admin/dashboard")
+          }
+          else{
+            setMessage("unknown user role");
+          }
+
 
         } catch (error: unknown) {
             if (error && typeof error === "object" && "response" in error) {
