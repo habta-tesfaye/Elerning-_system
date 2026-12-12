@@ -1,0 +1,564 @@
+
+/* =========================
+   HOMEPAGE
+========================= */
+
+.home-page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 570px;
+
+    display: flex;
+    align-items: center;
+
+    margin: 0;
+    padding: 70px 8%;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background: #172554;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.90),
+        rgba(15, 23, 42, 0.65),
+        rgba(15, 23, 42, 0.15)
+    );
+
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 700px;
+
+    color: #ffffff;
+}
+
+.hero-label {
+    display: inline-block;
+
+    margin-bottom: 20px;
+    padding: 9px 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    margin: 0 0 22px;
+
+    color: #ffffff;
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.hero-content h1 span {
+    color: #60a5fa;
+}
+
+.hero-content p {
+    max-width: 600px;
+
+    margin: 0 0 32px;
+
+    color: #e2e8f0;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-content button {
+    min-width: 180px;
+    min-height: 52px;
+
+    padding: 0 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hero-content button:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.section-heading {
+    max-width: 650px;
+
+    margin: 0 auto 45px;
+
+    text-align: center;
+}
+
+.section-heading span,
+.why-text > span {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+
+    color: #172554;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   FEATURED COURSES
+========================= */
+
+.featured-section {
+    width: 100%;
+
+    padding: 85px 8%;
+
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.course-card {
+    padding: 30px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+}
+
+.course-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 22px;
+
+    border-radius: 12px;
+    font-size: 30px;
+}
+
+.computer-icon {
+    background: #dbeafe;
+}
+
+.web-icon {
+    background: #dcfce7;
+}
+
+.database-icon {
+    background: #fef3c7;
+}
+
+.course-card h3 {
+    margin: 0 0 13px;
+
+    color: #172554;
+    font-size: 20px;
+}
+
+.course-card p {
+    min-height: 75px;
+
+    margin: 0 0 20px;
+
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.course-card button {
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.course-card button:hover {
+    color: #1d4ed8;
+}
+
+
+/* =========================
+   WHY CHOOSE US
+========================= */
+
+.why-section {
+    width: 100%;
+
+    padding: 85px 8%;
+
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.why-content {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 60px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.why-text h2 {
+    margin: 18px 0;
+
+    color: #172554;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.why-text p {
+    margin-bottom: 25px;
+
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.why-text button {
+    min-height: 46px;
+    padding: 0 23px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.why-text button:hover {
+    background: #1d4ed8;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.benefit-card {
+    padding: 25px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+}
+
+.benefit-card > div {
+    margin-bottom: 14px;
+    font-size: 30px;
+}
+
+.benefit-card h3 {
+    margin-bottom: 10px;
+
+    color: #172554;
+    font-size: 17px;
+}
+
+.benefit-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   CALL TO ACTION
+========================= */
+
+.cta-section {
+    padding: 75px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #2563eb
+    );
+
+    text-align: center;
+}
+
+.cta-section h2 {
+    margin-bottom: 15px;
+
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.cta-section p {
+    max-width: 650px;
+
+    margin: 0 auto 25px;
+
+    color: #dbeafe;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.cta-section button {
+    min-height: 48px;
+    padding: 0 28px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #2563eb;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cta-section button:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.home-footer {
+    width: 100%;
+
+    padding: 55px 8% 0;
+
+    background: #0f172a;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.footer-content h2 {
+    margin-bottom: 15px;
+    color: #60a5fa;
+    font-size: 25px;
+}
+
+.footer-content h3 {
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.footer-content p {
+    max-width: 300px;
+
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-content button {
+    display: block;
+
+    margin-bottom: 12px;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #cbd5e1;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.footer-content button:hover {
+    color: #60a5fa;
+}
+
+.footer-bottom {
+    padding: 22px 10px;
+
+    border-top: 1px solid #334155;
+
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .why-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 480px;
+        padding: 45px 22px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .featured-section,
+    .why-section {
+        padding: 60px 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .course-grid,
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-text h2 {
+        font-size: 34px;
+    }
+
+    .cta-section h2 {
+        font-size: 26px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+}

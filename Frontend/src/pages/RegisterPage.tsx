@@ -2,6 +2,7 @@ import { useState } from "react";
 // import "../components/AuthForm.css";
 import api from "../services/api";
 import type { RegisterData } from "../types/auth.types";
+import "./RegisterPage.css";
 interface RegisterPageProps {
     onSwitchToLogin: () => void;
 }

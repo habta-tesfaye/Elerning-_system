@@ -1,70 +1,102 @@
+
 import {
     Routes,
     Route,
     Link,
-    useNavigate
+    useNavigate,
+    useLocation
 } from "react-router-dom";
 
-// Dashboard pages
-import StudentDashboardPage from "./pages/StudentDashboardPage";
-import TeacherDashboardPage from "./pages/TeacherDashboardPage";
-import AdminDashboardPage from "./pages/AdminDashboardPage";
+import "./App.css";
 
-// Public pages
+// Admin Pages (import all exports from admin/index.tsx)
+import * as Admin from "./admin";
+
+// Teacher Dashboard
+//import * from "./teacher";
+
+// Student Dashboard
+//import { StudentDashboardPage } from "./student";
+
+// Public Pages
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import CoursesPage from "./pages/CoursesPage";
 
-// Authentication pages
+// Authentication Pages
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-
 
 function AppContent() {
 
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Check whether current page is a dashboard
+    const isDashboard =
+        location.pathname.startsWith("/admin") ||
+        location.pathname.startsWith("/teacher") ||
+        location.pathname.startsWith("/student");
 
     return (
-        <div>
+        <div className="app">
 
-            {/* Navigation */}
-            <nav>
-                <Link to="/">Home</Link>
+            {/* Public Navigation Bar */}
+            {!isDashboard && (
+                <nav className="public-nav">
 
-                <Link to="/about">About</Link>
+                    <div className="nav-logo">
+                        <Link to="/">E-Learning</Link>
+                    </div>
 
-                <Link to="/contact">Contact</Link>
+                    <div className="public-nav-links">
+                        <Link to="/">Home</Link>
+                        <Link to="/about">About</Link>
+                        <Link to="/courses">Courses</Link>
+                        <Link to="/contact">Contact</Link>
+                    </div>
 
-                <Link to="/login">Login</Link>
+                    <div className="nav-auth-links">
 
-                <Link to="/register">Sign Up</Link>
-            </nav>
+                        <Link to="/login" className="nav-login">
+                            Login
+                        </Link>
 
+                        <Link to="/register" className="nav-register">
+                            Sign Up
+                        </Link>
 
-            {/* Application routes */}
+                    </div>
+
+                </nav>
+            )}
+
+            {/* Application Routes */}
             <Routes>
 
-                {/* Home page */}
+                {/* Public Pages */}
                 <Route
                     path="/"
                     element={<HomePage />}
                 />
 
-                {/* About page */}
                 <Route
                     path="/about"
                     element={<AboutPage />}
                 />
 
-                {/* Contact page */}
                 <Route
                     path="/contact"
                     element={<ContactPage />}
                 />
 
+                <Route
+                    path="/courses"
+                    element={<CoursesPage />}
+                />
 
-                {/* Login page */}
+                {/* Authentication Pages */}
                 <Route
                     path="/login"
                     element={
@@ -76,7 +108,6 @@ function AppContent() {
                     }
                 />
 
-                {/* Registration page */}
                 <Route
                     path="/register"
                     element={
@@ -88,27 +119,34 @@ function AppContent() {
                     }
                 />
 
-
-                {/* Student dashboard */}
-                <Route
-                    path="/student/dashboard"
-                    element={<StudentDashboardPage />}
-                />
-
-                {/* Teacher dashboard */}
-                <Route
-                    path="/teacher/dashboard"
-                    element={<TeacherDashboardPage />}
-                />
-
-                {/* Admin dashboard */}
+                {/* Admin Pages */}
                 <Route
                     path="/admin/dashboard"
-                    element={<AdminDashboardPage />}
+                    element={<Admin.AdminDashboardPage />}
                 />
-<Route path="/courses" element={<CoursesPage />} />
 
-                {/* Unknown page */}
+                <Route
+                    path="/admin/users"
+                    element={<Admin.ManageUsersPage />}
+                />
+
+                <Route
+                    path="/admin/users/create"
+                    element={<Admin.CreateUserPage />}
+                />
+
+                <Route
+                    path="/admin/users/edit/:id"
+                    element={<Admin.EditUserPage />}
+                />
+                <Route
+    path="/admin/settings"
+    element={<Admin.SettingsPage />}
+/>
+                
+
+                
+                {/* 404 Page */}
                 <Route
                     path="*"
                     element={<h1>404 - Page Not Found</h1>}
@@ -120,8 +158,6 @@ function AppContent() {
     );
 }
 
-
-// Main App component
 function App() {
     return <AppContent />;
 }

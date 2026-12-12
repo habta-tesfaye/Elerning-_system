@@ -1,0 +1,160 @@
+
+/* Homepage */
+.home-page {
+    width: 100%;
+    min-height: calc(100vh - 75px);
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 550px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    overflow: hidden;
+    margin: 0;
+    padding: 60px 8%;
+
+    box-sizing: border-box;
+    background: #172554;
+}
+
+/* Slideshow Image */
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* Dark Overlay */
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.88) 0%,
+        rgba(15, 23, 42, 0.65) 50%,
+        rgba(15, 23, 42, 0.15) 100%
+    );
+
+    z-index: 1;
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 700px;
+
+    color: #ffffff;
+}
+
+/* Main Heading */
+.hero-content h1 {
+    margin: 0 0 22px;
+
+    color: #ffffff;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+/* Description */
+.hero-content p {
+    max-width: 600px;
+
+    margin: 0 0 32px;
+
+    color: #e2e8f0;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+/* Explore Courses Button */
+.hero-content button {
+    min-width: 170px;
+    min-height: 50px;
+
+    padding: 0 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Button Hover */
+.hero-content button:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Button Focus */
+.hero-content button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 480px;
+        padding: 50px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .hero {
+        min-height: 420px;
+        padding: 35px 22px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+}

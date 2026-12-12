@@ -1,0 +1,142 @@
+
+/* Settings Form */
+.settings-form {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 25px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+/* Form Heading */
+.settings-form h2 {
+    margin: 0 0 25px;
+
+    color: #1e293b;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* Form Groups */
+.settings-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.settings-form .form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Inputs and Textareas */
+.settings-form input,
+.settings-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    outline: none;
+    box-sizing: border-box;
+
+    color: #1e293b;
+    background-color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.settings-form input:focus,
+.settings-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.settings-form input:disabled {
+    background-color: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.settings-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Form Buttons */
+.settings-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.settings-form-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.settings-form-actions button[type="submit"] {
+    color: #ffffff;
+    background-color: #2563eb;
+}
+
+.settings-form-actions button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+.settings-form-actions button[type="button"] {
+    color: #334155;
+    background-color: #e2e8f0;
+}
+
+.settings-form-actions button[type="button"]:hover {
+    background-color: #cbd5e1;
+}
+
+.settings-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .settings-form {
+        padding: 18px;
+    }
+
+    .settings-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .settings-form-actions button {
+        width: 100%;
+    }
+}

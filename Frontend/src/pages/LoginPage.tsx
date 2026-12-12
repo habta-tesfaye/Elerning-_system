@@ -1,15 +1,20 @@
+
 import { useState } from "react";
-import {  useNavigate} from "react-router-dom";;
+import { useNavigate } from "react-router-dom";
+
 import api from "../services/api";
 import type { LoginData, AuthResponse } from "../types/auth.types";
+
+import "./LoginPage.css";
 
 interface LoginPageProps {
     onSwitchToRegister: () => void;
 }
 
 function LoginPage({ onSwitchToRegister }: LoginPageProps) {
-      
+
     const navigate = useNavigate();
+
     // Store email and password
     const [formData, setFormData] = useState<LoginData>({
         email: "",
@@ -49,30 +54,42 @@ function LoginPage({ onSwitchToRegister }: LoginPageProps) {
                 response.data.token
             );
 
-          const role = response.data.user.role;
-          if(role=== "student"){
-            navigate("/student/dashboard");
-          }
-          else if(role=== "teacher"){
-            navigate("/teacher/dashborad")
-          }
+            // Get user role
+            const role = response.data.user.role;
 
-          else if(role==="admin"){
-            navigate("/admin/dashboard")
-          }
-          else{
-            setMessage("unknown user role");
-          }
-
+            // Redirect based on user role
+            if (role === "student") {
+                navigate("/student/dashboard");
+            }
+            else if (role === "teacher") {
+                navigate("/teacher/dashboard");
+            }
+            else if (role === "admin") {
+                navigate("/admin/dashboard");
+            }
+            else {
+                setMessage("Unknown user role");
+                localStorage.removeItem("elearning_token");
+            }
 
         } catch (error: unknown) {
-            if (error && typeof error === "object" && "response" in error) {
+
+            if (
+                error &&
+                typeof error === "object" &&
+                "response" in error
+            ) {
                 const response = error.response as {
-                    data?: { message?: string };
+                    data?: {
+                        message?: string;
+                    };
                 };
 
-                setMessage(response.data?.message || "Login failed");
-            } else {
+                setMessage(
+                    response.data?.message || "Login failed"
+                );
+            }
+            else {
                 setMessage("Login failed. Please try again.");
             }
 
@@ -84,7 +101,10 @@ function LoginPage({ onSwitchToRegister }: LoginPageProps) {
     return (
         <div className="auth-container">
 
-            <form className="auth-form" onSubmit={handleSubmit}>
+            <form
+                className="auth-form"
+                onSubmit={handleSubmit}
+            >
 
                 <h2>Welcome Back</h2>
 
@@ -110,12 +130,15 @@ function LoginPage({ onSwitchToRegister }: LoginPageProps) {
                     required
                 />
 
-                {/* Login button */}
-                <button type="submit" disabled={loading}>
+                {/* Login Button */}
+                <button
+                    type="submit"
+                    disabled={loading}
+                >
                     {loading ? "Logging in..." : "Login"}
                 </button>
 
-                {/* Switch to registration */}
+                {/* Switch to Registration */}
                 <p className="signup-text">
                     Don't have an account?
 
@@ -128,10 +151,15 @@ function LoginPage({ onSwitchToRegister }: LoginPageProps) {
                     </button>
                 </p>
 
-                {/* Response message */}
-                {message && <p>{message}</p>}
+                {/* Response Message */}
+                {message && (
+                    <p className="auth-message">
+                        {message}
+                    </p>
+                )}
 
             </form>
+
         </div>
     );
 }

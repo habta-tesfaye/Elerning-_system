@@ -1,0 +1,40 @@
+
+.user-statistics {
+    background-color: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.user-statistics h2 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.user-statistics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.user-statistics-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8fafc;
+    border-radius: 6px;
+}
+
+.user-statistics-item span {
+    color: #475569;
+    font-size: 15px;
+}
+
+.user-statistics-item strong {
+    color: #2563eb;
+    font-size: 18px;
+}

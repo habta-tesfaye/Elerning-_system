@@ -1,0 +1,106 @@
+
+/* Individual Setting Item */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px;
+    margin-bottom: 15px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    transition: box-shadow 0.2s ease;
+}
+
+.setting-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Setting Information */
+.setting-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.setting-item-info h3 {
+    margin: 0 0 10px;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.setting-value {
+    margin: 0 0 8px;
+    color: #2563eb;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.setting-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Action Buttons */
+.setting-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.setting-edit-btn,
+.setting-delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.setting-edit-btn {
+    color: #1d4ed8;
+    background-color: #eff6ff;
+}
+
+.setting-edit-btn:hover {
+    background-color: #dbeafe;
+}
+
+.setting-delete-btn {
+    color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.setting-delete-btn:hover {
+    background-color: #fee2e2;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .setting-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .setting-item-actions {
+        justify-content: flex-start;
+    }
+}

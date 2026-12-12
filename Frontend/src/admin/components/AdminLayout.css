@@ -1,0 +1,74 @@
+
+/* Main Admin Layout */
+.admin-layout {
+    display: flex;
+    flex-direction: row;
+
+    width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+
+    align-items: stretch;
+    background: #f1f5f9;
+    box-sizing: border-box;
+}
+
+/* Admin Sidebar */
+.admin-sidebar {
+    width: 260px;
+    min-width: 260px;
+
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+/* Main Content Area */
+.admin-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Admin Navbar stays above content */
+.admin-navbar {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* Dashboard Content */
+.admin-content {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 30px;
+
+    background: #f1f5f9;
+
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+}

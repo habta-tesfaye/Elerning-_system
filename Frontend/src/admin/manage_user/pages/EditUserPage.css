@@ -1,0 +1,75 @@
+
+.edit-user-page {
+    padding: 25px;
+}
+
+.edit-user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.edit-user-header h1 {
+    margin-bottom: 8px;
+    color: #1e293b;
+}
+
+.edit-user-header p {
+    color: #64748b;
+}
+
+.edit-user-card {
+    max-width: 650px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.edit-form-group label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.edit-form-group input,
+.edit-form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.edit-user-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-user-actions button,
+.edit-user-header button,
+.edit-user-page > button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.edit-user-actions button:last-child {
+    background: #2563eb;
+    color: white;
+}
+
+.edit-user-error {
+    color: #dc2626;
+    margin-bottom: 15px;
+}
