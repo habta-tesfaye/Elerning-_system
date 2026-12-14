@@ -9,27 +9,35 @@ interface DashboardStatsProps {
 function DashboardStats({ data }: DashboardStatsProps) {
 
     const statistics = [
-        {
-            title: "Total Users",
-            value: data.totalUsers
-        },
-        {
-            title: "Students",
-            value: data.students
-        },
-        {
-            title: "Teachers",
-            value: data.teachers
-        },
-        {
-            title: "Administrators",
-            value: data.admins
-        },
-        {
-            title: "Active Users",
-            value: data.active
-        }
-    ];
+    {
+        title: "Total Users",
+        value: data.totalUsers
+    },
+    {
+        title: "Students",
+        value: data.totalStudents
+    },
+    {
+        title: "Teachers",
+        value: data.totalTeachers
+    },
+    {
+        title: "Administrators",
+        value: data.totalAdmins
+    },
+    {
+        title: "Active Users",
+        value: data.activeUsers
+    },
+    {
+        title: "Inactive Users",
+        value: data.inactiveUsers
+    },
+    {
+        title: "Suspended Users",
+        value: data.suspendedUsers
+    }
+];
 
     return (
         <div className="dashboard-stats">

@@ -124,7 +124,24 @@ CREATE TABLE IF NOT EXISTS system_settings (
 -- 5. COURSES
 -- Folder: teachers/courses/
 -- =====================================================
+USE elearning_db;
+ALTER TABLE courses
+ADD COLUMN duration_weeks INT NOT NULL DEFAULT 12;
+ALTER TABLE courses
+ADD COLUMN approval_status
+ENUM('not_required', 'pending', 'approved', 'rejected')
+NOT NULL DEFAULT 'not_required',
 
+ADD COLUMN approval_feedback TEXT NULL,
+
+ADD COLUMN approved_by INT NULL,
+
+ADD COLUMN approved_at DATETIME NULL,
+
+ADD CONSTRAINT fk_courses_approved_by
+FOREIGN KEY (approved_by)
+REFERENCES users(user_id)
+ON DELETE SET NULL;
 CREATE TABLE IF NOT EXISTS courses (
     course_id INT AUTO_INCREMENT PRIMARY KEY,
 
@@ -476,3 +493,35 @@ CREATE TABLE IF NOT EXISTS certificates (
 -- =====================================================
 
 SHOW TABLES;
+USE elearning_db;
+
+CREATE TABLE lesson_progress (
+    progress_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    lesson_id INT NOT NULL,
+    completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE KEY unique_student_lesson (student_id, lesson_id),
+
+    CONSTRAINT fk_progress_student
+        FOREIGN KEY (student_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_progress_lesson
+        FOREIGN KEY (lesson_id)
+        REFERENCES lessons(lesson_id)
+        ON DELETE CASCADE
+);USE elearning_db;
+
+ALTER TABLE questions
+MODIFY COLUMN question_type
+ENUM(
+    'multiple_choice',
+    'true_false',
+    'short_answer',
+    'essay'
+) NOT NULL,
+ADD COLUMN attachment_url VARCHAR(2048) NULL AFTER correct_answer,
+ADD COLUMN attachment_type
+ENUM('pdf', 'image', 'url') NULL AFTER attachment_url;

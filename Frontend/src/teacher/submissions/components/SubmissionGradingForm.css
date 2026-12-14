@@ -1,0 +1,109 @@
+
+.submission-grading-form {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.submission-grading-form h2 {
+    margin-bottom: 25px;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.submission-grading-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.submission-grading-form label {
+    margin-bottom: 8px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.submission-grading-form input,
+.submission-grading-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.submission-grading-form input:focus,
+.submission-grading-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.submission-grading-form textarea {
+    resize: vertical;
+}
+
+.submission-grading-form .form-error {
+    margin-bottom: 15px;
+    color: #dc2626;
+    font-size: 14px;
+}
+
+.submission-grading-form .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.submission-grading-form .form-actions button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.submission-grading-form .form-actions button[type="submit"] {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.submission-grading-form .form-actions button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.submission-grading-form .form-actions button[type="button"] {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.submission-grading-form .form-actions button[type="button"]:hover {
+    background: #cbd5e1;
+}
+
+.submission-grading-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .submission-grading-form {
+        padding: 18px;
+        margin: 15px 0;
+    }
+
+    .submission-grading-form .form-actions {
+        flex-direction: column;
+    }
+
+    .submission-grading-form .form-actions button {
+        width: 100%;
+    }
+}

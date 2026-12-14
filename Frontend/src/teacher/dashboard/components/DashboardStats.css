@@ -1,0 +1,140 @@
+
+.teacher-stats-section {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.teacher-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+.teacher-stat-card {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.25s ease;
+}
+
+.teacher-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+    border-color: #cbd5e1;
+}
+
+.teacher-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.teacher-stat-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 26px;
+}
+
+.teacher-stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: #172554;
+    line-height: 1;
+}
+
+.teacher-stat-info h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.teacher-stat-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Blue */
+
+.teacher-stat-card.blue .teacher-stat-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Green */
+
+.teacher-stat-card.green .teacher-stat-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* Purple */
+
+.teacher-stat-card.purple .teacher-stat-icon {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+/* Orange */
+
+.teacher-stat-card.orange .teacher-stat-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+/* Pink */
+
+.teacher-stat-card.pink .teacher-stat-icon {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+/* Red */
+
+.teacher-stat-card.red .teacher-stat-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Indigo */
+
+.teacher-stat-card.indigo .teacher-stat-icon {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+    .teacher-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .teacher-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .teacher-stat-card {
+        padding: 20px;
+    }
+
+    .teacher-stat-number {
+        font-size: 28px;
+    }
+}

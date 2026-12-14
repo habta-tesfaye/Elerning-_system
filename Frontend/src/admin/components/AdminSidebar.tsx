@@ -1,12 +1,15 @@
 
 import { NavLink } from "react-router-dom";
-
+import PlatformBrand from "../../components/PlatformBrand";
 import {
     LayoutDashboard,
     Users,
     UserPlus,
     Settings,
-    Home
+    Home,
+    GraduationCap,
+    BookOpen,
+    Book
 } from "lucide-react";
 
 import "./AdminSidebar.css";
@@ -14,8 +17,20 @@ import "./AdminSidebar.css";
 function AdminSidebar() {
     return (
         <aside className="admin-sidebar">
+   
+<div className="admin-sidebar-header">
+    {/* Admin Panel Heading */}
+    <div className="admin-panel-title">
+        <h2>Admin Panel</h2>
+    </div>
 
-            <div className="admin-sidebar-header">
+    {/* Dynamic Platform Logo and Website Name */}
+    <PlatformBrand />
+
+</div>
+
+
+           {/* <div className="admin-sidebar-header">
                 <div className="admin-logo">
                     <LayoutDashboard size={28} />
                 </div>
@@ -25,7 +40,7 @@ function AdminSidebar() {
                     <span>E-Learning System</span>
                 </div>
             </div>
-
+*/}
             <div className="admin-sidebar-divider"></div>
 
             <nav className="admin-sidebar-nav">
@@ -51,6 +66,7 @@ function AdminSidebar() {
                         isActive ? "admin-nav-link active" : "admin-nav-link"
                     }
                 >
+                    
                     <Users size={20} />
                     <span>Manage Users</span>
                 </NavLink>
@@ -63,8 +79,47 @@ function AdminSidebar() {
                 >
                     <UserPlus size={20} />
                     <span>Create User</span>
+                    
                 </NavLink>
+                <NavLink
+    to="/admin/students"
+    className={({ isActive }) =>
+        isActive ? "admin-nav-link active" : "admin-nav-link"
+    }
+>
+    <GraduationCap size={20} />
+    <span>Student Management</span>
+</NavLink>
 
+<NavLink
+    to="/admin/teachers"
+    className={({ isActive }) =>
+        isActive ? "admin-nav-link active" : "admin-nav-link"
+    }
+>
+    <Users size={20} />
+    <span>Teacher Management</span>
+</NavLink>
+
+<NavLink
+    to="/admin/courses"
+    className={({ isActive }) =>
+        isActive ? "admin-nav-link active" : "admin-nav-link"
+    }
+>
+    <BookOpen size={20} />
+    <span>Course Management</span>
+</NavLink>
+
+<NavLink
+    to="/admin/lessons"
+    className={({ isActive }) =>
+        isActive ? "admin-nav-link active" : "admin-nav-link"
+    }
+>
+    <Book size={20} />
+    <span>Lesson Management</span>
+</NavLink>
                 <p className="admin-menu-title admin-menu-secondary">
                     SYSTEM
                 </p>

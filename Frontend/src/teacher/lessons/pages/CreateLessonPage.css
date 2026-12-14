@@ -1,0 +1,135 @@
+
+/* Main page */
+.teacher-create-lesson-page {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Page header */
+.teacher-create-lesson-header {
+    margin-bottom: 25px;
+}
+
+.teacher-create-lesson-header h2 {
+    color: #1e293b;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.teacher-create-lesson-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Form container */
+.teacher-lesson-form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Form groups */
+.lesson-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lesson-form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Inputs, select and textarea */
+.lesson-form-group input,
+.lesson-form-group select,
+.lesson-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    color: #1e293b;
+    background: #ffffff;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lesson-form-group input:focus,
+.lesson-form-group select:focus,
+.lesson-form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.lesson-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Create button */
+.teacher-lesson-form button {
+    padding: 13px 20px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.teacher-lesson-form button:hover {
+    background: #1d4ed8;
+}
+
+.teacher-lesson-form button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Success message */
+.lesson-success-message {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 7px;
+}
+
+/* Error message */
+.lesson-error-message {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 7px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .teacher-create-lesson-page {
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    .teacher-lesson-form {
+        padding: 18px;
+    }
+
+    .teacher-create-lesson-header h2 {
+        font-size: 23px;
+    }
+}

@@ -1,0 +1,167 @@
+
+.certificate-settings {
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.certificate-settings-heading {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.certificate-settings-heading h2 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.certificate-settings-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.certificate-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.certificate-option h3 {
+    margin: 0 0 5px;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.certificate-option p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.certificate-toggle {
+    min-width: 75px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.certificate-toggle.active {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.certificate-toggle:hover {
+    opacity: 0.8;
+}
+
+.certificate-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.certificate-field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.certificate-field input {
+    width: 100%;
+    max-width: 350px;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.certificate-field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.certificate-message {
+    margin-top: 18px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.certificate-message.error-message {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.certificate-message.success-message {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.certificate-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.certificate-settings-actions button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.certificate-settings-actions button:hover {
+    background-color: #1d4ed8;
+}
+
+.certificate-settings-actions button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .certificate-settings {
+        padding: 16px;
+    }
+
+    .certificate-option {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .certificate-field input {
+        max-width: 100%;
+    }
+
+    .certificate-settings-actions button {
+        width: 100%;
+    }
+}

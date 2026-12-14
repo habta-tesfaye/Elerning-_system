@@ -1,0 +1,267 @@
+
+/* ==================================
+   SECURITY SETTINGS CONTAINER
+================================== */
+
+.security-settings {
+    width: 100%;
+    margin-top: 25px;
+    padding: 25px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+/* ==================================
+   SETTINGS HEADING
+================================== */
+
+.security-settings-heading {
+    margin-bottom: 25px;
+}
+
+.security-settings-heading h2 {
+    margin: 0 0 8px;
+
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.security-settings-heading p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==================================
+   INPUT FIELDS
+================================== */
+
+.security-field {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 20px;
+}
+
+.security-field label {
+    margin-bottom: 8px;
+
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.security-field input {
+    width: 100%;
+    max-width: 450px;
+    height: 43px;
+
+    padding: 0 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    background-color: #ffffff;
+    color: #1e293b;
+
+    font-size: 14px;
+
+    outline: none;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.security-field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.security-field small {
+    margin-top: 7px;
+
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==================================
+   SECURITY TOGGLE OPTIONS
+================================== */
+
+.security-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.security-option h3 {
+    margin: 0 0 7px;
+
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.security-option p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==================================
+   ON / OFF TOGGLE
+================================== */
+
+.security-toggle {
+    width: 75px;
+    min-width: 75px;
+    height: 34px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: #ef4444;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.security-toggle.active {
+    background-color: #16a34a;
+}
+
+.security-toggle:hover {
+    transform: scale(1.04);
+}
+
+.security-toggle:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ==================================
+   SAVE BUTTON
+================================== */
+
+.security-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 20px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.security-settings-actions button {
+    min-height: 42px;
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.security-settings-actions button:hover {
+    background-color: #1d4ed8;
+}
+
+.security-settings-actions button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ==================================
+   SUCCESS AND ERROR MESSAGES
+================================== */
+
+.security-message {
+    margin-bottom: 18px;
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.security-message.error-message {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.security-message.success-message {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 600px) {
+
+    .security-settings {
+        padding: 18px;
+    }
+
+    .security-settings-heading h2 {
+        font-size: 19px;
+    }
+
+    .security-option {
+        gap: 12px;
+    }
+
+    .security-option h3 {
+        font-size: 14px;
+    }
+
+    .security-option p {
+        font-size: 12px;
+    }
+
+    .security-toggle {
+        width: 65px;
+        min-width: 65px;
+    }
+
+    .security-settings-actions button {
+        width: 100%;
+    }
+
+}

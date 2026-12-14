@@ -1,0 +1,162 @@
+
+.exam-details-page {
+    min-height: 100vh;
+    padding: 25px;
+    background: #f8fafc;
+}
+
+.exam-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.exam-details-header h1 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 28px;
+}
+
+.exam-details-header p {
+    margin: 0;
+    color: #64748b;
+}
+
+.exam-details-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.exam-details-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.exam-details-label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.exam-details-title h2 {
+    margin: 8px 0 0;
+    color: #1e293b;
+    font-size: 24px;
+}
+
+.exam-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px 0;
+}
+
+.exam-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.exam-detail-item span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.exam-detail-item strong {
+    color: #1e293b;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.exam-details-description {
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.exam-details-description h3 {
+    margin: 0 0 10px;
+    color: #1e293b;
+}
+
+.exam-details-description p {
+    color: #475569;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.exam-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.exam-details-back,
+.exam-back-button {
+    padding: 10px 17px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+}
+
+.exam-edit-button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.exam-details-loading {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+.exam-details-error {
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 600px) {
+    .exam-details-page {
+        padding: 15px;
+    }
+
+    .exam-details-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .exam-details-card {
+        padding: 18px;
+    }
+
+    .exam-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-details-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,117 @@
+
+.exam-form {
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.exam-form h2 {
+    margin: 0 0 25px;
+    color: #1e293b;
+    font-size: 23px;
+}
+
+.exam-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.exam-form label {
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.exam-form input,
+.exam-form select,
+.exam-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.exam-form input:focus,
+.exam-form select:focus,
+.exam-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.exam-form textarea {
+    resize: vertical;
+}
+
+.exam-form-error {
+    padding: 12px;
+    margin-bottom: 18px;
+    color: #b91c1c;
+    background: #fee2e2;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.exam-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.exam-form-actions button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.exam-form-actions button[type="submit"] {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.exam-form-actions button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.exam-form-actions button[type="button"] {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.exam-form-actions button[type="button"]:hover {
+    background: #cbd5e1;
+}
+
+.exam-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .exam-form {
+        padding: 18px;
+    }
+
+    .exam-form-actions {
+        flex-direction: column;
+    }
+
+    .exam-form-actions button {
+        width: 100%;
+    }
+}

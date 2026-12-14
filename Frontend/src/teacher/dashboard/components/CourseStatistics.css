@@ -1,0 +1,279 @@
+
+/* Main Section */
+.course-statistics {
+    width: 100%;
+    margin-top: 25px;
+    box-sizing: border-box;
+}
+
+/* Header */
+.course-statistics-header {
+    margin-bottom: 22px;
+}
+
+.course-statistics-header h2 {
+    margin: 0 0 7px;
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.course-statistics-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Summary Cards */
+.course-summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.course-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.course-summary-dot {
+    width: 12px;
+    height: 42px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.course-summary-card p {
+    margin: 0 0 7px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.course-summary-card h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Charts Grid */
+.course-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Chart Cards */
+.course-chart-card {
+    min-width: 0;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.course-chart-card h3 {
+    margin: 0 0 7px;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.course-chart-description {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Pie Chart */
+.course-pie-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0;
+}
+
+.course-pie-chart {
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.course-pie-center {
+    width: 125px;
+    height: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.course-pie-center strong {
+    color: #1e293b;
+    font-size: 30px;
+}
+
+.course-pie-center span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Pie Chart Legend */
+.course-chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.course-chart-legend div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.course-chart-legend strong {
+    margin-left: auto;
+    color: #1e293b;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.published-dot {
+    background: #10b981;
+}
+
+.unpublished-dot {
+    background: #e2e8f0;
+}
+
+/* Bar Graph */
+.course-bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.course-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.course-bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.course-bar-label strong {
+    color: #1e293b;
+}
+
+.course-bar-track {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f1f5f9;
+}
+
+.course-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* Circular Progress */
+.course-progress-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.course-progress-circle {
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0 20px;
+    border-radius: 50%;
+}
+
+.course-progress-center {
+    width: 145px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.course-progress-center strong {
+    color: #2563eb;
+    font-size: 32px;
+}
+
+.course-progress-center span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.course-progress-text {
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .course-summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .course-charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .course-summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .course-summary-card {
+        padding: 17px;
+    }
+
+    .course-chart-card {
+        padding: 18px;
+    }
+
+    .course-statistics-header h2 {
+        font-size: 19px;
+    }
+}

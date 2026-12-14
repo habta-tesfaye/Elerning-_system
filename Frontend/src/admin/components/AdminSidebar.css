@@ -3,7 +3,7 @@
 .admin-sidebar {
     width: 260px;
     min-width: 260px;
-    height: 100vh;
+    height: 190vh;
     min-height: 100vh;
 
     display: flex;
@@ -26,10 +26,20 @@
 /* Sidebar Header */
 .admin-sidebar-header {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
 
     padding: 5px 10px 20px;
+}
+/* Admin Panel Heading */
+.admin-panel-title h2 {
+    margin: 0;
+    padding: 0;
+
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .admin-logo {

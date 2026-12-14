@@ -1,0 +1,67 @@
+
+.grade-submission-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.grade-submission-page h1 {
+    margin-bottom: 25px;
+    color: #1e293b;
+    font-size: 28px;
+}
+
+.submission-information {
+    max-width: 650px;
+    padding: 22px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.submission-information p {
+    margin: 12px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.submission-information strong {
+    color: #1e293b;
+}
+
+.submission-information a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.submission-information a:hover {
+    text-decoration: underline;
+}
+
+.submission-error {
+    padding: 12px 15px;
+    margin: 15px 0;
+    color: #b91c1c;
+    background: #fee2e2;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .grade-submission-page {
+        padding: 15px;
+    }
+
+    .grade-submission-page h1 {
+        font-size: 23px;
+    }
+
+    .submission-information {
+        padding: 16px;
+    }
+}

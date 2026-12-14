@@ -1,0 +1,130 @@
+
+/* Lesson Table Container */
+
+.lesson-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Table */
+
+.lesson-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Table Header */
+
+.lesson-table thead {
+    background: #eff6ff;
+}
+
+.lesson-table th {
+    padding: 15px;
+    color: #1e3a8a;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 2px solid #dbeafe;
+    white-space: nowrap;
+}
+
+/* Table Body */
+
+.lesson-table td {
+    padding: 15px;
+    font-size: 14px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.lesson-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.lesson-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Actions */
+
+.lesson-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lesson-actions a,
+.lesson-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.lesson-actions a:first-child {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+.lesson-actions a:nth-child(2) {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.lesson-actions button {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.lesson-actions a:hover {
+    transform: translateY(-2px);
+    opacity: 0.8;
+}
+
+.lesson-actions button:hover {
+    background: #fecaca;
+    transform: translateY(-2px);
+}
+
+/* Empty State */
+
+.lesson-empty {
+    background: #ffffff;
+    padding: 40px 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1px dashed #cbd5e1;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .lesson-table-container {
+        padding: 12px;
+    }
+
+    .lesson-table th,
+    .lesson-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .lesson-actions {
+        gap: 8px;
+    }
+}

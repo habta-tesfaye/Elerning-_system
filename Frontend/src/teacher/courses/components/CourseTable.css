@@ -1,0 +1,183 @@
+
+/* COURSE TABLE CONTAINER */
+
+.teacher-course-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.teacher-course-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* TABLE HEADER */
+
+.teacher-course-table thead {
+    background: #f8fafc;
+}
+
+.teacher-course-table th {
+    padding: 17px 16px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+/* TABLE BODY */
+
+.teacher-course-table td {
+    padding: 17px 16px;
+    color: #475569;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+}
+
+.teacher-course-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.teacher-course-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.teacher-course-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* COURSE NAME */
+
+.teacher-course-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.teacher-course-small-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.teacher-course-name strong {
+    display: block;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.teacher-course-name span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* STUDENTS */
+
+.teacher-course-students {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #475569;
+}
+
+/* COURSE STATUS */
+
+.teacher-course-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.teacher-course-status.published {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.teacher-course-status.draft {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.teacher-course-status.closed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ACTIONS */
+
+.teacher-course-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.teacher-course-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    color: #64748b;
+    transition: all 0.2s ease;
+}
+
+.teacher-course-actions a:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+/* EMPTY STATE */
+
+.teacher-course-empty {
+    padding: 55px 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+.teacher-course-empty svg {
+    color: #94a3b8;
+}
+
+.teacher-course-empty h3 {
+    margin: 14px 0 8px;
+    color: #0f172a;
+    font-size: 18px;
+}
+
+.teacher-course-empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .teacher-course-table th,
+    .teacher-course-table td {
+        padding: 13px 12px;
+    }
+}

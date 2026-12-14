@@ -1,6 +1,6 @@
 
 import { Router } from "express";
-
+import { maintenanceMiddleware } from "../../middleware/maintenance.middleware.js";
 import {
     addUser,
     getUsers,
@@ -17,7 +17,7 @@ const router = Router();
 
 // All Manage Users routes require authentication
 // Only administrators can access these routes.
-router.use(authMiddleware, allowRoles("admin"));
+router.use(authMiddleware, allowRoles("admin"), maintenanceMiddleware);
 
 // 1. Create a new user
 router.post("/", addUser);

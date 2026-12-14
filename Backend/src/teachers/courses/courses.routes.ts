@@ -12,10 +12,10 @@ import {
 
 import { authMiddleware } from "../../middleware/auth.middleware.js";
 import { allowRoles } from "../../middleware/role.middleware.js";
-
+import { maintenanceMiddleware } from "../../middleware/maintenance.middleware.js";
 const router = Router();
 
-router.use(authMiddleware, allowRoles("teacher"));
+router.use(authMiddleware, allowRoles("teacher"),maintenanceMiddleware);
 
 router.post("/", addCourse);
 router.get("/", listCourses);

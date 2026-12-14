@@ -34,6 +34,19 @@
     text-decoration: none;
 }
 
+.nav-logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo-image {
+    width: auto;
+    max-width: 180px;
+    height: 48px;
+    object-fit: contain;
+}
+
 /* Navigation Links */
 .public-nav-links {
     display: flex;
@@ -104,4 +117,27 @@
     .nav-auth-links {
         justify-content: center;
     }
+}
+.maintenance-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  background: #f4f6f9;
+}
+
+.maintenance-page h1 {
+  color: #1e293b;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.maintenance-page p {
+  color: #64748b;
+  font-size: 17px;
+  max-width: 600px;
+  line-height: 1.6;
 }

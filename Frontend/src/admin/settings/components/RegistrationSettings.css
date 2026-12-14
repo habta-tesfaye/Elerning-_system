@@ -1,0 +1,218 @@
+
+/* ==================================
+   REGISTRATION SETTINGS CONTAINER
+================================== */
+
+.registration-settings {
+    width: 100%;
+    padding: 25px;
+    margin-top: 25px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+/* ==================================
+   SETTINGS HEADING
+================================== */
+
+.registration-settings-heading {
+    margin-bottom: 25px;
+}
+
+.registration-settings-heading h2 {
+    margin: 0 0 8px;
+
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.registration-settings-heading p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==================================
+   REGISTRATION OPTION
+================================== */
+
+.registration-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.registration-option-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.registration-option-info h3 {
+    margin: 0 0 7px;
+
+    color: #334155;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.registration-option-info p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==================================
+   ON / OFF TOGGLE BUTTON
+================================== */
+
+.registration-toggle {
+    width: 75px;
+    min-width: 75px;
+    height: 34px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: #ef4444;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.registration-toggle.active {
+    background-color: #16a34a;
+}
+
+.registration-toggle:hover {
+    transform: scale(1.04);
+}
+
+.registration-toggle:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ==================================
+   SAVE BUTTON
+================================== */
+
+.registration-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 20px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.registration-settings-actions button {
+    min-height: 42px;
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.registration-settings-actions button:hover {
+    background-color: #1d4ed8;
+}
+
+.registration-settings-actions button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ==================================
+   SUCCESS AND ERROR MESSAGES
+================================== */
+
+.registration-message {
+    margin-bottom: 18px;
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.registration-message.error-message {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.registration-message.success-message {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 600px) {
+
+    .registration-settings {
+        padding: 18px;
+    }
+
+    .registration-settings-heading h2 {
+        font-size: 19px;
+    }
+
+    .registration-option {
+        gap: 12px;
+    }
+
+    .registration-option-info h3 {
+        font-size: 14px;
+    }
+
+    .registration-option-info p {
+        font-size: 12px;
+    }
+
+    .registration-toggle {
+        width: 65px;
+        min-width: 65px;
+    }
+
+    .registration-settings-actions button {
+        width: 100%;
+    }
+
+}

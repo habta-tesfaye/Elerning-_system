@@ -1,0 +1,244 @@
+
+/* COURSE FORM */
+
+.teacher-course-form {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    box-sizing: border-box;
+}
+
+/* FORM HEADER */
+
+.teacher-course-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 23px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.teacher-course-form-heading-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 13px;
+}
+
+.teacher-course-form-heading h2 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.teacher-course-form-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* FORM GRID */
+
+.teacher-course-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.teacher-course-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.teacher-course-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.teacher-course-form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* INPUTS */
+
+.teacher-course-form-input {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    color: #94a3b8;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.teacher-course-form-input:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.teacher-course-form-input input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 13px;
+}
+
+.teacher-course-form-input input::placeholder {
+    color: #94a3b8;
+}
+
+/* SELECT */
+
+.teacher-course-form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.teacher-course-form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* TEXTAREA */
+
+.teacher-course-form-textarea {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    color: #94a3b8;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.teacher-course-form-textarea:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.teacher-course-form-textarea svg {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.teacher-course-form-textarea textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 120px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    color: #0f172a;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.teacher-course-form-textarea textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* ERROR MESSAGE */
+
+.teacher-course-form-error {
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+/* FORM FOOTER */
+
+.teacher-course-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.teacher-course-form-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.teacher-course-form-footer button:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.teacher-course-form-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .teacher-course-form {
+        padding: 20px 16px;
+    }
+
+    .teacher-course-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .teacher-course-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .teacher-course-form-heading h2 {
+        font-size: 18px;
+    }
+
+    .teacher-course-form-footer button {
+        width: 100%;
+    }
+}

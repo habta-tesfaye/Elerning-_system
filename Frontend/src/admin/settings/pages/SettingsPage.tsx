@@ -3,6 +3,14 @@ import { useEffect, useState } from "react";
 
 import SettingItem from "../components/SettingItem";
 import SettingsForm from "../components/SettingsForm";
+import GeneralSettings from "../components/GeneralSettings";
+import RegistrationSettings from "../components/RegistrationSettings";
+import SecuritySettings from "../components/SecuritySettings";
+import UploadSettings from "../components/UploadSettings";
+import LearningSettings from "../components/LearningSettings";
+import CertificateSettings from "../components/CertificateSettings";
+import MaintenanceSettings from "../components/MaintenanceSettings";
+
 
 import {
     getAllSettings,
@@ -16,6 +24,8 @@ import type {
     CreateSettingData,
     UpdateSettingData
 } from "../services/settings.service";
+
+import "./SettingsPage.css";
 
 function SettingsPage() {
 
@@ -215,6 +225,22 @@ function SettingsPage() {
 
             )}
 
+            {/* GENERAL SETTINGS */}
+            <GeneralSettings onSaved={loadSettings} />
+           {/* REGISTRATION SETTINGS */}
+             <RegistrationSettings />
+
+             {/* SECURITY SETTINGS */}
+             <SecuritySettings />
+            {/* UPLOAD SETTINGS */}
+             <UploadSettings />
+             {/* LEARNING SETTINGS */}
+             <LearningSettings />
+
+             {/* CERTIFICATE SETTINGS */}
+             <CertificateSettings />
+             {/* MAINTENANCE SETTINGS */}
+              <MaintenanceSettings />
             {/* SETTINGS FORM */}
             {showForm && (
 

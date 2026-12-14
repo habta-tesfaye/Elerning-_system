@@ -27,6 +27,29 @@ interface AssignmentRow extends RowDataPacket {
     updated_at: Date;
 }
 
+// Read the maximum assignments setting.
+async function getMaxAssignmentsPerCourse(): Promise<number> {
+    const [rows] = await pool.execute<RowDataPacket[]>(
+        `SELECT setting_value
+         FROM system_settings
+         WHERE setting_key = ?
+         LIMIT 1`,
+        ["max_assignments_per_course"]
+    );
+
+    const settingValue = Number(rows[0]?.setting_value ?? 10);
+
+    if (
+        !Number.isInteger(settingValue) ||
+        settingValue < 1 ||
+        settingValue > 100
+    ) {
+        return 10;
+    }
+
+    return settingValue;
+}
+
 export async function createAssignment(
     teacherId: number,
     data: AssignmentData
@@ -41,6 +64,26 @@ export async function createAssignment(
 
     if (courses.length === 0) {
         throw new Error("Course not found or does not belong to you");
+    }
+
+    // Get the administrator's assignment limit.
+    const maximumAssignments = await getMaxAssignmentsPerCourse();
+
+    // Count assignments already created in this course.
+    const [countRows] = await pool.execute<RowDataPacket[]>(
+        `SELECT COUNT(*) AS total
+         FROM assignments
+         WHERE course_id = ? AND teacher_id = ?`,
+        [data.course_id, teacherId]
+    );
+
+    const currentAssignments = Number(countRows[0]?.total ?? 0);
+
+    // Prevent creating assignments beyond the allowed maximum.
+    if (currentAssignments >= maximumAssignments) {
+        throw new Error(
+            `You have reached the maximum of ${maximumAssignments} assignments for this course`
+        );
     }
 
     const [result] = await pool.execute<ResultSetHeader>(
@@ -117,6 +160,26 @@ export async function updateAssignment(
 
     if (courses.length === 0) {
         throw new Error("Course not found or does not belong to you");
+    }
+
+    // Check the limit when moving an assignment to another course.
+    if (existing.course_id !== data.course_id) {
+        const maximumAssignments = await getMaxAssignmentsPerCourse();
+
+        const [countRows] = await pool.execute<RowDataPacket[]>(
+            `SELECT COUNT(*) AS total
+             FROM assignments
+             WHERE course_id = ? AND teacher_id = ?`,
+            [data.course_id, teacherId]
+        );
+
+        const currentAssignments = Number(countRows[0]?.total ?? 0);
+
+        if (currentAssignments >= maximumAssignments) {
+            throw new Error(
+                `The destination course has reached its maximum of ${maximumAssignments} assignments`
+            );
+        }
     }
 
     await pool.execute<ResultSetHeader>(

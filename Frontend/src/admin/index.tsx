@@ -1,4 +1,3 @@
-
 // ==================================
 // ADMIN DASHBOARD
 // ==================================
@@ -20,6 +19,12 @@ import EditUserPage from "./manage_user/pages/EditUserPage";
 import SettingsPage from "./settings/pages/SettingsPage";
 
 // ==================================
+// ADMIN COURSES
+// ==================================
+
+import AdminCoursesPage from "./courses/AdminCoursesPage";
+
+// ==================================
 // EXPORT ALL ADMIN PAGES
 // ==================================
 
@@ -28,5 +33,6 @@ export {
     ManageUsersPage,
     CreateUserPage,
     EditUserPage,
-    SettingsPage
+    SettingsPage,
+    AdminCoursesPage,
 };

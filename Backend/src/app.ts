@@ -19,9 +19,12 @@ import studentAssignmentsRoutes from "./students/assignments/assignments.routes.
 import studentExamsRoutes from "./students/exams/exams.routes.js";
 import studentGradesRoutes from "./students/grades/grades.routes.js";
 import studentCertificatesRoutes from "./students/certificates/certificates.routes.js";
-
-
-
+import adminCourseRoutes from "./admin/manage_course/manage_course.routes.js";
+import uploadRoutes from "./uploads/upload.routes.js";
+import studentEnrollmentRoutes from "./students/enrollments/enrollment.routes.js";
+import { maintenanceMiddleware } from "./middleware/maintenance.middleware.js";
+import teacherLessonsRoutes from "./teachers/lessons/lessons.routes.js";
+import teacherGradebookRoutes from "./teachers/gradebook/gradebook.routes.js";
 const app = express();
 
 // Middleware
@@ -60,6 +63,24 @@ app.use("/api/student/exams", studentExamsRoutes);
 app.use("/api/student/grades", studentGradesRoutes);
 // student ceriteficate
 app.use("/api/student/certificates", studentCertificatesRoutes);
+//manage coures
+app.use("/api/admin/courses", adminCourseRoutes);
+
+//uplode
+app.use("/api/uploads", uploadRoutes);
+// student enrollemt
+app.use("/api/student/enrollment", studentEnrollmentRoutes);
+// maintenace middel weare
+app.use(
+    "/api",
+    authMiddleware,
+    maintenanceMiddleware
+);
+// Teacher lesson management
+app.use("/api/teacher/lessons", teacherLessonsRoutes);
+
+app.use("/api/teacher/gradebook", teacherGradebookRoutes);
+
 // Get logged-in user
 app.get("/api/auth/me", authMiddleware, (req, res) => {
     res.status(200).json({

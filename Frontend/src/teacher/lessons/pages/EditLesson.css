@@ -1,0 +1,225 @@
+
+/* =====================================
+   EDIT LESSON PAGE
+===================================== */
+
+.teacher-lessons {
+    min-height: 100vh;
+    padding: 35px;
+    background: #f1f5f9;
+    box-sizing: border-box;
+}
+
+/* Page Header */
+
+.teacher-lessons h1 {
+    max-width: 850px;
+    margin: 0 auto 10px;
+    color: #172554;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.teacher-lessons > p {
+    max-width: 850px;
+    margin: 0 auto 28px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Form Container */
+
+.teacher-lessons .lesson-form {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+/* Form Title */
+
+.teacher-lessons .lesson-form h2 {
+    color: #1e293b;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Labels */
+
+.teacher-lessons .lesson-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Inputs */
+
+.teacher-lessons .lesson-form input,
+.teacher-lessons .lesson-form textarea,
+.teacher-lessons .lesson-form select {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 23px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.teacher-lessons .lesson-form input:focus,
+.teacher-lessons .lesson-form textarea:focus,
+.teacher-lessons .lesson-form select:focus {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+.teacher-lessons .lesson-form input::placeholder,
+.teacher-lessons .lesson-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Lesson Content */
+
+.teacher-lessons .lesson-form textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* Form Buttons */
+
+.teacher-lessons .lesson-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.teacher-lessons .lesson-save-btn,
+.teacher-lessons .lesson-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Update Button */
+
+.teacher-lessons .lesson-save-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.teacher-lessons .lesson-save-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Cancel Button */
+
+.teacher-lessons .lesson-cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.teacher-lessons .lesson-cancel-btn:hover {
+    background: #cbd5e1;
+}
+
+/* Error Message */
+
+.teacher-lessons .lesson-error {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    padding: 15px 18px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Back Link */
+
+.teacher-lessons > a {
+    display: inline-block;
+    max-width: 850px;
+    margin: 15px auto;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.teacher-lessons > a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .teacher-lessons {
+        padding: 20px 15px;
+    }
+
+    .teacher-lessons h1 {
+        font-size: 25px;
+    }
+
+    .teacher-lessons .lesson-form {
+        padding: 22px 18px;
+    }
+
+    .teacher-lessons .lesson-form-actions {
+        flex-direction: column;
+    }
+
+    .teacher-lessons .lesson-save-btn,
+    .teacher-lessons .lesson-cancel-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .teacher-lessons {
+        padding: 15px 10px;
+    }
+
+    .teacher-lessons h1 {
+        font-size: 22px;
+    }
+
+    .teacher-lessons .lesson-form {
+        padding: 18px 14px;
+    }
+
+    .teacher-lessons .lesson-form h2 {
+        font-size: 20px;
+    }
+}

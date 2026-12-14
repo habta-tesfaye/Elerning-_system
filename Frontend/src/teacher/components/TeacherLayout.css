@@ -1,0 +1,37 @@
+
+/* Main Teacher Layout */
+.teacher-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #f8fafc;
+}
+
+/* Main Content Area */
+.teacher-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page Content */
+.teacher-content {
+    flex: 1;
+    padding: 25px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .teacher-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+    .teacher-content {
+        padding: 12px;
+    }
+}

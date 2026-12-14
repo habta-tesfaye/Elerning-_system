@@ -1,0 +1,127 @@
+
+.general-settings {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.general-settings-heading {
+    margin-bottom: 25px;
+}
+
+.general-settings-heading h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: #1e293b;
+}
+
+.general-settings-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.general-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.general-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.general-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.general-form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.general-form-group input,
+.general-form-group select,
+.general-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1e293b;
+    font: inherit;
+    font-size: 14px;
+}
+
+.general-form-group input:focus,
+.general-form-group select:focus,
+.general-form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.general-form-group textarea {
+    resize: vertical;
+}
+
+.general-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.general-settings-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.general-settings-actions button:hover {
+    background: #1d4ed8;
+}
+
+.general-settings-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.general-message {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.error-message {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.success-message {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+@media (max-width: 700px) {
+    .general-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .general-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .general-settings {
+        padding: 18px;
+    }
+}

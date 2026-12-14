@@ -1,0 +1,24 @@
+
+.exam-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.exam-status-draft {
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+.exam-status-published {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.exam-status-closed {
+    color: #991b1b;
+    background-color: #fee2e2;
+}

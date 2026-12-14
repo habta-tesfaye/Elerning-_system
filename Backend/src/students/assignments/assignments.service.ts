@@ -1,9 +1,26 @@
+
 import pool from "../../config/database.js";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
 interface AssignmentSubmissionInput {
     answerText: string | null;
     fileUrl: string | null;
+}
+
+// Read a learning setting from MySQL.
+async function getLearningSetting(
+    key: string,
+    defaultValue: string
+): Promise<string> {
+    const [rows] = await pool.query<RowDataPacket[]>(
+        `SELECT setting_value
+         FROM system_settings
+         WHERE setting_key = ?
+         LIMIT 1`,
+        [key]
+    );
+
+    return rows[0]?.setting_value ?? defaultValue;
 }
 
 // Get published assignments from the student's enrolled courses.
@@ -20,10 +37,8 @@ export const getStudentAssignments = async (studentId: number) => {
             a.total_marks,
             a.due_date,
             a.status AS assignment_status,
-
             c.course_code,
             c.course_title,
-
             s.submission_id,
             s.answer_text,
             s.file_url,
@@ -31,23 +46,17 @@ export const getStudentAssignments = async (studentId: number) => {
             s.marks_obtained,
             s.teacher_feedback,
             s.status AS submission_status
-
         FROM assignments a
-
         INNER JOIN courses c
             ON a.course_id = c.course_id
-
         INNER JOIN enrollments e
             ON c.course_id = e.course_id
-
         LEFT JOIN submissions s
             ON a.assignment_id = s.assignment_id
             AND s.student_id = e.student_id
-
         WHERE e.student_id = ?
         AND e.status IN ('active', 'completed')
         AND a.status = 'published'
-
         ORDER BY a.due_date ASC, a.assignment_id DESC`,
         [studentId]
     );
@@ -55,7 +64,7 @@ export const getStudentAssignments = async (studentId: number) => {
     return rows;
 };
 
-// Get details of one published assignment in an enrolled course.
+// Get details of one published assignment.
 export const getStudentAssignmentById = async (
     studentId: number,
     assignmentId: number
@@ -72,23 +81,17 @@ export const getStudentAssignmentById = async (
             a.total_marks,
             a.due_date,
             a.status AS assignment_status,
-
             c.course_code,
             c.course_title
-
         FROM assignments a
-
         INNER JOIN courses c
             ON a.course_id = c.course_id
-
         INNER JOIN enrollments e
             ON c.course_id = e.course_id
-
         WHERE e.student_id = ?
         AND a.assignment_id = ?
         AND e.status IN ('active', 'completed')
         AND a.status = 'published'
-
         LIMIT 1`,
         [studentId, assignmentId]
     );
@@ -96,7 +99,7 @@ export const getStudentAssignmentById = async (
     return rows[0] ?? null;
 };
 
-// Get the logged-in student's submission for one assignment.
+// Get the student's submission for one assignment.
 export const getStudentAssignmentSubmission = async (
     studentId: number,
     assignmentId: number
@@ -112,24 +115,18 @@ export const getStudentAssignmentSubmission = async (
             s.marks_obtained,
             s.teacher_feedback,
             s.status AS submission_status,
-
             a.title AS assignment_title,
             a.total_marks,
             a.due_date
-
         FROM submissions s
-
         INNER JOIN assignments a
             ON s.assignment_id = a.assignment_id
-
         INNER JOIN enrollments e
             ON a.course_id = e.course_id
-
         WHERE s.student_id = ?
         AND s.assignment_id = ?
         AND e.student_id = ?
         AND e.status IN ('active', 'completed')
-
         LIMIT 1`,
         [studentId, assignmentId, studentId]
     );
@@ -137,25 +134,39 @@ export const getStudentAssignmentSubmission = async (
     return rows[0] ?? null;
 };
 
-// Submit an assignment or resubmit when the teacher requests it.
+// Submit or resubmit an assignment.
 export const submitStudentAssignment = async (
     studentId: number,
     assignmentId: number,
     input: AssignmentSubmissionInput
 ) => {
-    // Confirm that the assignment is published and the student is enrolled.
+    const submissionEnabled = await getLearningSetting(
+        "assignment_submission",
+        "true"
+    );
+
+    if (submissionEnabled.toLowerCase() !== "true") {
+        return {
+            status: 403,
+            message: "Assignment submissions are currently disabled"
+        };
+    }
+
+    const lateSubmissionEnabled = await getLearningSetting(
+        "allow_late_submissions",
+        "false"
+    );
+
     const [assignmentRows] = await pool.query<RowDataPacket[]>(
-        `SELECT
-            a.assignment_id,
-            a.due_date
-        FROM assignments a
-        INNER JOIN enrollments e
+        `SELECT a.assignment_id, a.due_date
+         FROM assignments a
+         INNER JOIN enrollments e
             ON a.course_id = e.course_id
-        WHERE a.assignment_id = ?
-        AND e.student_id = ?
-        AND e.status IN ('active', 'completed')
-        AND a.status = 'published'
-        LIMIT 1`,
+         WHERE a.assignment_id = ?
+         AND e.student_id = ?
+         AND e.status IN ('active', 'completed')
+         AND a.status = 'published'
+         LIMIT 1`,
         [assignmentId, studentId]
     );
 
@@ -168,19 +179,17 @@ export const submitStudentAssignment = async (
         };
     }
 
-    // Check whether the student has already submitted this assignment.
     const [submissionRows] = await pool.query<RowDataPacket[]>(
         `SELECT submission_id, status
-        FROM submissions
-        WHERE assignment_id = ?
-        AND student_id = ?
-        LIMIT 1`,
+         FROM submissions
+         WHERE assignment_id = ?
+         AND student_id = ?
+         LIMIT 1`,
         [assignmentId, studentId]
     );
 
     const existingSubmission = submissionRows[0];
 
-    // Resubmission is allowed only when the teacher requests it.
     if (
         existingSubmission &&
         existingSubmission.status !== "resubmission"
@@ -195,24 +204,33 @@ export const submitStudentAssignment = async (
         ? new Date(assignment.due_date).getTime()
         : null;
 
-    const submissionStatus =
-        dueDate !== null && Date.now() > dueDate
-            ? "late"
-            : "submitted";
+    const isLate =
+        dueDate !== null &&
+        Date.now() > dueDate;
+
+    if (
+        isLate &&
+        lateSubmissionEnabled.toLowerCase() !== "true"
+    ) {
+        return {
+            status: 400,
+            message: "The assignment deadline has passed. Late submissions are not allowed."
+        };
+    }
+
+    const submissionStatus = isLate ? "late" : "submitted";
 
     if (existingSubmission) {
-        // Update the existing submission when resubmission is requested.
         await pool.query<ResultSetHeader>(
             `UPDATE submissions
-            SET
-                answer_text = ?,
-                file_url = ?,
-                submitted_at = NOW(),
-                marks_obtained = NULL,
-                teacher_feedback = NULL,
-                status = ?
-            WHERE submission_id = ?
-            AND student_id = ?`,
+             SET answer_text = ?,
+                 file_url = ?,
+                 submitted_at = NOW(),
+                 marks_obtained = NULL,
+                 teacher_feedback = NULL,
+                 status = ?
+             WHERE submission_id = ?
+             AND student_id = ?`,
             [
                 input.answerText,
                 input.fileUrl,
@@ -228,7 +246,6 @@ export const submitStudentAssignment = async (
         };
     }
 
-    // Create the first submission.
     await pool.query<ResultSetHeader>(
         `INSERT INTO submissions (
             assignment_id,

@@ -1,6 +1,6 @@
 
 import { Router } from "express";
-
+import questionRoutes from "../questions/questions.routes.js";
 import {
     createTeacherExam,
     listTeacherExams,
@@ -12,11 +12,12 @@ import {
 
 import { authMiddleware } from "../../middleware/auth.middleware.js";
 import { allowRoles } from "../../middleware/role.middleware.js";
-
+import { maintenanceMiddleware } from "../../middleware/maintenance.middleware.js";
 const router = Router();
-
+// queaion
+router.use("/questions", questionRoutes);
 // Only authenticated teachers can access these routes
-router.use(authMiddleware, allowRoles("teacher"));
+router.use(authMiddleware, allowRoles("teacher"), maintenanceMiddleware);
 
 // Create exam
 router.post("/", createTeacherExam);

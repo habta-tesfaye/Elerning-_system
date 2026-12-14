@@ -1,0 +1,88 @@
+
+.grade-form-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.grade-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.grade-form h2 {
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.grade-form label {
+    font-weight: 600;
+    color: #374151;
+}
+
+.grade-form input,
+.grade-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.grade-form input:focus,
+.grade-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.grade-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.grade-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.grade-save-btn,
+.grade-cancel-btn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.grade-save-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.grade-save-btn:hover {
+    background: #1d4ed8;
+}
+
+.grade-cancel-btn {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.grade-cancel-btn:hover {
+    background: #d1d5db;
+}
+
+@media (max-width: 600px) {
+    .grade-form-actions {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "welcome": "Welcome to our E-learning System",
+    "courses": "Courses",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "logout": "Logout",
+    "students": "Students",
+    "teachers": "Teachers",
+    "administrators": "Administrators"
+}

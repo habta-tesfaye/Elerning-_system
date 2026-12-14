@@ -79,6 +79,52 @@ export async function getSetting(
     }
 }
 
+// Get general settings used by public website pages
+export async function getPublicGeneralSettings(
+    req: Request,
+    res: Response
+): Promise<void> {
+    try {
+        const[ siteName,
+            siteLogo,
+            supportEmail,
+            siteUrl,
+            siteDescription,
+            defaultLanguage,
+            defaultTimezone
+        ] = await Promise.all([
+            getSettingByKey("site_name"),
+            getSettingByKey("site_logo"),
+            getSettingByKey("support_email"),
+            getSettingByKey("site_url"),
+            getSettingByKey("site_description"),
+            getSettingByKey("default_language"),
+            getSettingByKey("default_timezone")
+        ]);
+
+        res.status(200).json({
+            success: true,
+            message: "Public general settings retrieved successfully",
+            data: {
+                site_name: siteName?.setting_value ?? "E-Learning Management System",
+                site_logo: siteLogo?.setting_value ?? "",
+                support_email: supportEmail?.setting_value ?? "",
+                site_url: siteUrl?.setting_value ?? "",
+                site_description: siteDescription?.setting_value ?? "",
+                default_language: defaultLanguage?.setting_value ?? "en",
+                default_timezone: defaultTimezone?.setting_value ?? "UTC"
+            }
+        });
+    } catch (error) {
+        console.error("Get public general settings error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to retrieve public general settings"
+        });
+    }
+}
+
 // Create a setting
 export async function addSetting(
     req: Request,

@@ -2,10 +2,12 @@ import api from "../../../services/api";
 
 export interface AdminDashboardData {
     totalUsers: number;
-    students: number;
-    teachers: number;
-    admins: number;
-    active: number;
+    totalStudents: number;
+    totalTeachers: number;
+    totalAdmins: number;
+    activeUsers: number;
+    inactiveUsers: number;
+    suspendedUsers: number;
 }
 
 export const getAdminDashboard =

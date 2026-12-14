@@ -1,0 +1,202 @@
+
+.teacher-sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #1e293b;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Sidebar Header */
+
+.teacher-sidebar-header {
+    padding: 22px 18px;
+    border-bottom: 1px solid #334155;
+}
+
+/* Website Branding */
+
+.teacher-platform-brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* Allow Logo and Website Name */
+
+.teacher-platform-brand > * {
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+}
+
+/* Logo */
+
+.teacher-platform-brand img {
+    max-width: 100%;
+    max-height: 45px;
+    object-fit: contain;
+}
+
+/* Website Name */
+
+.teacher-platform-brand h1,
+.teacher-platform-brand h2,
+.teacher-platform-brand p,
+.teacher-platform-brand span {
+    overflow: visible;
+    white-space: normal;
+}
+
+/* Teacher Heading */
+
+.teacher-sidebar-header h2 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.teacher-sidebar-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Navigation */
+
+.teacher-sidebar-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px 12px;
+    overflow-y: auto;
+}
+
+.teacher-menu-heading {
+    margin: 0 0 10px;
+    padding: 0 12px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.teacher-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.teacher-menu-link:hover {
+    background: #334155;
+    color: #ffffff;
+}
+
+.teacher-menu-link.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.teacher-menu-link svg {
+    flex-shrink: 0;
+}
+
+/* Sidebar Footer */
+
+.teacher-sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid #334155;
+}
+
+.teacher-logout-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #fca5a5;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.teacher-logout-button:hover {
+    background: #7f1d1d;
+    color: #ffffff;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .teacher-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .teacher-sidebar-header {
+        padding: 18px 12px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .teacher-sidebar {
+        width: 65px;
+        min-width: 65px;
+    }
+
+    .teacher-sidebar-header {
+        padding: 15px 5px;
+        text-align: center;
+    }
+
+    .teacher-platform-brand,
+    .teacher-sidebar-header p,
+    .teacher-sidebar-header h2,
+    .teacher-menu-heading,
+    .teacher-menu-link span,
+    .teacher-logout-button span {
+        display: none;
+    }
+
+    .teacher-menu-link,
+    .teacher-logout-button {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+}
+/* Fix website name visibility in Teacher Sidebar */
+
+.teacher-platform-brand .platform-brand-name {
+    color: #1e293b !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-weight: 700;
+}

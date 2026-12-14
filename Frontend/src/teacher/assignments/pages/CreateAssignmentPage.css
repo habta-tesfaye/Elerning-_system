@@ -1,0 +1,68 @@
+
+.create-assignment-page {
+    min-height: 100vh;
+    padding: 25px;
+    background: #f8fafc;
+}
+
+.create-assignment-page-header {
+    margin-bottom: 25px;
+}
+
+.create-assignment-page-header h1 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-size: 28px;
+}
+
+.create-assignment-page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.create-assignment-page .assignment-form {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.create-assignment-page .assignment-form input,
+.create-assignment-page .assignment-form textarea,
+.create-assignment-page .assignment-form select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.create-assignment-page .assignment-form input:focus,
+.create-assignment-page .assignment-form textarea:focus,
+.create-assignment-page .assignment-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.create-assignment-page .assignment-form button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .create-assignment-page {
+        padding: 15px;
+    }
+
+    .create-assignment-page .assignment-form {
+        padding: 18px;
+    }
+}

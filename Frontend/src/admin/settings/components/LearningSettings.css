@@ -1,0 +1,167 @@
+
+.learning-settings {
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.learning-settings-heading {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.learning-settings-heading h2 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.learning-settings-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.learning-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.learning-option h3 {
+    margin: 0 0 5px;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.learning-option p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.learning-toggle {
+    min-width: 75px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.learning-toggle.active {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.learning-toggle:hover {
+    opacity: 0.8;
+}
+
+.learning-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.learning-field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.learning-field input {
+    width: 100%;
+    max-width: 350px;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.learning-field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.learning-message {
+    margin-top: 18px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.learning-message.error-message {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.learning-message.success-message {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.learning-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.learning-settings-actions button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.learning-settings-actions button:hover {
+    background-color: #1d4ed8;
+}
+
+.learning-settings-actions button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .learning-settings {
+        padding: 16px;
+    }
+
+    .learning-option {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .learning-field input {
+        max-width: 100%;
+    }
+
+    .learning-settings-actions button {
+        width: 100%;
+    }
+}

@@ -1,22 +1,21 @@
 
 import {
-    Routes,
-    Route,
-    Link,
-    useNavigate,
-    useLocation
+  Routes,
+  Route,
+  Link,
+  useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import "./App.css";
+import { useEffect, useState } from "react";
+import api from "./services/api";
 
-// Admin Pages (import all exports from admin/index.tsx)
+// Admin Pages
 import * as Admin from "./admin";
 
-// Teacher Dashboard
-//import * from "./teacher";
-
-// Student Dashboard
-//import { StudentDashboardPage } from "./student";
+// Teacher Pages
+import * as Teacher from "./teacher";
 
 // Public Pages
 import HomePage from "./pages/HomePage";
@@ -29,137 +28,353 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 
 function AppContent() {
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const navigate = useNavigate();
-    const location = useLocation();
+  const [siteName, setSiteName] = useState("E-Learning");
+  const [siteLogo, setSiteLogo] = useState("");
+  const [supportEmail, setSupportEmail] = useState("");
+  const [siteUrl, setSiteUrl] = useState("");
+  const [siteDescription, setSiteDescription] = useState("");
+  const [defaultLanguage, setDefaultLanguage] = useState("en");
+  const [defaultTimezone, setDefaultTimezone] = useState("UTC");
 
-    // Check whether current page is a dashboard
-    const isDashboard =
-        location.pathname.startsWith("/admin") ||
-        location.pathname.startsWith("/teacher") ||
-        location.pathname.startsWith("/student");
+  const [maintenance, setMaintenance] = useState<{
+    title: string;
+    message: string;
+  } | null>(null);
 
-    return (
-        <div className="app">
+  // Get current date and time using saved timezone
+  const currentDateTime = new Date().toLocaleString(defaultLanguage, {
+    timeZone: defaultTimezone,
+  });
 
-            {/* Public Navigation Bar */}
-            {!isDashboard && (
-                <nav className="public-nav">
+  // Load public website settings
+  useEffect(() => {
+    async function loadPublicGeneralSettings() {
+      try {
+        const response = await api.get<{
+          data: {
+            site_name: string;
+            site_logo: string;
+            support_email: string;
+            site_url: string;
+            site_description: string;
+            default_language: string;
+            default_timezone: string;
+          };
+        }>("/admin/settings/public/general");
 
-                    <div className="nav-logo">
-                        <Link to="/">E-Learning</Link>
-                    </div>
+        setSiteName(response.data.data.site_name || "E-Learning");
+        setSiteLogo(response.data.data.site_logo || "");
+        setSupportEmail(response.data.data.support_email || "");
+        setSiteUrl(response.data.data.site_url || "");
+        setSiteDescription(response.data.data.site_description || "");
+        setDefaultLanguage(response.data.data.default_language || "en");
+        setDefaultTimezone(response.data.data.default_timezone || "UTC");
+      } catch (error) {
+        console.error("Failed to load public site settings:", error);
+      }
+    }
 
-                    <div className="public-nav-links">
-                        <Link to="/">Home</Link>
-                        <Link to="/about">About</Link>
-                        <Link to="/courses">Courses</Link>
-                        <Link to="/contact">Contact</Link>
-                    </div>
+    void loadPublicGeneralSettings();
+  }, []);
 
-                    <div className="nav-auth-links">
+  // Detect maintenance responses
+  useEffect(() => {
+    const interceptorId = api.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (error.response?.status === 503) {
+          setMaintenance({
+            title:
+              error.response.data.title || "Website Under Maintenance",
+            message:
+              error.response.data.message ||
+              "We are currently improving our learning platform. Please try again later.",
+          });
+        }
 
-                        <Link to="/login" className="nav-login">
-                            Login
-                        </Link>
-
-                        <Link to="/register" className="nav-register">
-                            Sign Up
-                        </Link>
-
-                    </div>
-
-                </nav>
-            )}
-
-            {/* Application Routes */}
-            <Routes>
-
-                {/* Public Pages */}
-                <Route
-                    path="/"
-                    element={<HomePage />}
-                />
-
-                <Route
-                    path="/about"
-                    element={<AboutPage />}
-                />
-
-                <Route
-                    path="/contact"
-                    element={<ContactPage />}
-                />
-
-                <Route
-                    path="/courses"
-                    element={<CoursesPage />}
-                />
-
-                {/* Authentication Pages */}
-                <Route
-                    path="/login"
-                    element={
-                        <LoginPage
-                            onSwitchToRegister={() =>
-                                navigate("/register")
-                            }
-                        />
-                    }
-                />
-
-                <Route
-                    path="/register"
-                    element={
-                        <RegisterPage
-                            onSwitchToLogin={() =>
-                                navigate("/login")
-                            }
-                        />
-                    }
-                />
-
-                {/* Admin Pages */}
-                <Route
-                    path="/admin/dashboard"
-                    element={<Admin.AdminDashboardPage />}
-                />
-
-                <Route
-                    path="/admin/users"
-                    element={<Admin.ManageUsersPage />}
-                />
-
-                <Route
-                    path="/admin/users/create"
-                    element={<Admin.CreateUserPage />}
-                />
-
-                <Route
-                    path="/admin/users/edit/:id"
-                    element={<Admin.EditUserPage />}
-                />
-                <Route
-    path="/admin/settings"
-    element={<Admin.SettingsPage />}
-/>
-                
-
-                
-                {/* 404 Page */}
-                <Route
-                    path="*"
-                    element={<h1>404 - Page Not Found</h1>}
-                />
-
-            </Routes>
-
-        </div>
+        return Promise.reject(error);
+      }
     );
+
+    return () => {
+      api.interceptors.response.eject(interceptorId);
+    };
+  }, []);
+
+  // Check whether current page is a dashboard
+  const isDashboard =
+    location.pathname.startsWith("/admin") ||
+    location.pathname.startsWith("/teacher") ||
+    location.pathname.startsWith("/student");
+
+  // Display maintenance page
+  if (maintenance) {
+    return (
+      <div className="maintenance-page">
+        <h1>{maintenance.title}</h1>
+        <p>{maintenance.message}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+
+      {/* Public Navigation Bar */}
+      {!isDashboard && (
+        <nav className="public-nav">
+          <div className="nav-logo">
+            <Link to="/" className="nav-logo-link">
+              {siteLogo ? (
+                <img
+                  src={siteLogo}
+                  alt={siteName}
+                  className="nav-logo-image"
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : null}
+
+              <span>{siteName}</span>
+
+              <span className="current-date-time">
+                {currentDateTime}
+              </span>
+            </Link>
+          </div>
+
+          <div className="public-nav-links">
+            <Link to="/">Home</Link>
+            <Link to="/about">About</Link>
+            <Link to="/courses">Courses</Link>
+            <Link to="/contact">Contact</Link>
+          </div>
+
+          <div className="nav-auth-links">
+            <Link to="/login" className="nav-login">
+              Login
+            </Link>
+
+            <Link to="/register" className="nav-register">
+              Sign Up
+            </Link>
+          </div>
+        </nav>
+      )}
+
+      {/* Application Routes */}
+      <Routes>
+
+        {/* Public Pages */}
+        <Route
+          path="/"
+          element={
+            <HomePage
+              supportEmail={supportEmail}
+              siteUrl={siteUrl}
+              siteDescription={siteDescription}
+            />
+          }
+        />
+
+        <Route path="/about" element={<AboutPage />} />
+
+        <Route path="/contact" element={<ContactPage />} />
+
+        <Route path="/courses" element={<CoursesPage />} />
+
+        {/* Authentication Pages */}
+        <Route
+          path="/login"
+          element={
+            <LoginPage
+              onSwitchToRegister={() => navigate("/register")}
+            />
+          }
+        />
+
+        <Route
+          path="/register"
+          element={
+            <RegisterPage
+              onSwitchToLogin={() => navigate("/login")}
+            />
+          }
+        />
+
+        {/* Admin Pages */}
+        <Route
+          path="/admin/dashboard"
+          element={<Admin.AdminDashboardPage />}
+        />
+
+        <Route
+          path="/admin/users"
+          element={<Admin.ManageUsersPage />}
+        />
+
+        <Route
+          path="/admin/users/create"
+          element={<Admin.CreateUserPage />}
+        />
+
+        <Route
+          path="/admin/users/edit/:id"
+          element={<Admin.EditUserPage />}
+        />
+
+        <Route
+          path="/admin/settings"
+          element={<Admin.SettingsPage />}
+        />
+
+        <Route
+          path="/admin/courses"
+          element={<Admin.AdminCoursesPage />}
+        />
+
+        {/* Teacher Dashboard */}
+        <Route
+          path="/teacher/dashboard"
+          element={<Teacher.TeacherDashboardPage />}
+        />
+
+        {/* Teacher Courses */}
+        <Route
+          path="/teacher/courses"
+          element={<Teacher.TeacherCoursesPage />}
+        />
+
+        <Route
+          path="/teacher/courses/create"
+          element={<Teacher.CreateCoursePage />}
+        />
+
+        <Route
+          path="/teacher/courses/:id"
+          element={<Teacher.CourseDetailsPage />}
+        />
+
+        <Route
+          path="/teacher/courses/:id/edit"
+          element={<Teacher.EditCoursePage />}
+        />
+
+        {/* Teacher Lessons */}
+        <Route
+          path="/teacher/lessons"
+          element={<Teacher.TeacherLessons />}
+        />
+
+        <Route
+          path="/teacher/lessons/create/:id"
+          element={<Teacher.CreateLesson />}
+        />
+
+        <Route
+          path="/teacher/lessons/edit/:id"
+          element={<Teacher.EditLesson />}
+        />
+
+        <Route
+          path="/teacher/lessons/:id"
+          element={<Teacher.LessonDetails />}
+        />
+
+        {/* Teacher Assignments */}
+        <Route
+          path="/teacher/assignments"
+          element={<Teacher.TeacherAssignmentsPage />}
+        />
+
+        <Route
+          path="/teacher/assignments/create"
+          element={<Teacher.CreateAssignmentPage />}
+        />
+
+        <Route
+          path="/teacher/assignments/edit/:id"
+          element={<Teacher.EditAssignmentPage />}
+        />
+
+        <Route
+          path="/teacher/assignments/:id"
+          element={<Teacher.AssignmentDetailsPage />}
+        />
+
+        {/* Teacher Submissions */}
+        <Route
+          path="/teacher/submissions"
+          element={<Teacher.SubmissionsPage />}
+        />
+
+        <Route
+          path="/teacher/submissions/grade/:id"
+          element={<Teacher.GradeSubmissionPage />}
+        />
+
+        {/* Teacher Exam Management */}
+        <Route
+          path="/teacher/exams"
+          element={<Teacher.TeacherExamsPage />}
+        />
+
+        <Route
+          path="/teacher/exams/create"
+          element={<Teacher.CreateExamPage />}
+        />
+
+        <Route
+          path="/teacher/exams/edit/:id"
+          element={<Teacher.EditExamPage />}
+        />
+
+        <Route
+          path="/teacher/exams/:id"
+          element={<Teacher.ExamDetailsPage />}
+        />
+
+        {/* Teacher Gradebook - Course Selection */}
+        <Route
+          path="/teacher/gradebook"
+          element={<Teacher.TeacherGradebookCoursesPage />}
+        />
+
+        {/* Teacher Gradebook - Selected Course */}
+        <Route
+          path="/teacher/gradebook/:courseId"
+          element={<Teacher.TeacherGradebookPage />}
+        />
+        <Route
+    path="/teacher/grades/course/:courseId/students"
+    element={<Teacher.CourseStudentsPage />}
+/>
+       <Route
+    path="/teacher/grades"
+    element={<Teacher.TeacherGradesPage />}
+/>
+
+<Route
+    path="/teacher/grades/create"
+    element={<Teacher.CreateGradePage />}
+/>
+        {/* 404 Page */}
+        <Route
+          path="*"
+          element={<h1>404 - Page Not Found</h1>}
+        />
+
+      </Routes>
+    </div>
+  );
 }
 
 function App() {
-    return <AppContent />;
+  return <AppContent />;
 }
 
 export default App;

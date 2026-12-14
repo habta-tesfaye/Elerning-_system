@@ -1,0 +1,53 @@
+
+.exam-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.exam-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.exam-table th,
+.exam-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.exam-table th {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.exam-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.exam-actions button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.exam-actions button:hover {
+    opacity: 0.85;
+}
+
+.exam-actions .delete-exam-button {
+    background: #dc2626;
+}
+
+.no-exams {
+    padding: 20px;
+    text-align: center;
+    color: #6b7280;
+}

@@ -1,0 +1,269 @@
+
+/* ==================================
+   UPLOAD SETTINGS CONTAINER
+================================== */
+
+.upload-settings {
+    width: 100%;
+    margin-top: 25px;
+    padding: 25px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+/* ==================================
+   SETTINGS HEADING
+================================== */
+
+.upload-settings-heading {
+    margin-bottom: 25px;
+}
+
+.upload-settings-heading h2 {
+    margin: 0 0 8px;
+
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.upload-settings-heading p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==================================
+   UPLOAD OPTION
+================================== */
+
+.upload-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 0;
+    margin-bottom: 20px;
+
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.upload-option h3 {
+    margin: 0 0 7px;
+
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.upload-option p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==================================
+   ON / OFF TOGGLE
+================================== */
+
+.upload-toggle {
+    width: 75px;
+    min-width: 75px;
+    height: 34px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: #ef4444;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.upload-toggle.active {
+    background-color: #16a34a;
+}
+
+.upload-toggle:hover {
+    transform: scale(1.04);
+}
+
+.upload-toggle:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ==================================
+   UPLOAD INPUT FIELDS
+================================== */
+
+.upload-field {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 22px;
+}
+
+.upload-field label {
+    margin-bottom: 8px;
+
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.upload-field input {
+    width: 100%;
+    max-width: 500px;
+    min-height: 43px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    background-color: #ffffff;
+    color: #1e293b;
+
+    font-size: 14px;
+
+    outline: none;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.upload-field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.upload-field small {
+    margin-top: 7px;
+
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==================================
+   SAVE BUTTON
+================================== */
+
+.upload-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.upload-settings-actions button {
+    min-height: 42px;
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.upload-settings-actions button:hover {
+    background-color: #1d4ed8;
+}
+
+.upload-settings-actions button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ==================================
+   SUCCESS AND ERROR MESSAGES
+================================== */
+
+.upload-message {
+    margin-bottom: 18px;
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.upload-message.error-message {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.upload-message.success-message {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 600px) {
+
+    .upload-settings {
+        padding: 18px;
+    }
+
+    .upload-settings-heading h2 {
+        font-size: 19px;
+    }
+
+    .upload-option {
+        gap: 12px;
+    }
+
+    .upload-option h3 {
+        font-size: 14px;
+    }
+
+    .upload-option p {
+        font-size: 12px;
+    }
+
+    .upload-toggle {
+        width: 65px;
+        min-width: 65px;
+    }
+
+    .upload-settings-actions button {
+        width: 100%;
+    }
+
+}

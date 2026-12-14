@@ -1,0 +1,37 @@
+
+.course-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: capitalize;
+}
+
+.course-status-badge.published {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.course-status-badge.draft {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.course-status-badge.closed {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.course-status-badge.unknown {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.course-status-badge svg {
+    flex-shrink: 0;
+}

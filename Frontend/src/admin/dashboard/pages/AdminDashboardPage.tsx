@@ -56,12 +56,7 @@ function AdminDashboardPage() {
 
             <div className="admin-dashboard">
 
-                <h1>Admin Dashboard</h1>
-
-                <p className="admin-dashboard-welcome">
-                    Welcome to your E-learning Management System.
-                </p>
-
+               
                 {loading && (
                     <p>Loading dashboard...</p>
                 )}

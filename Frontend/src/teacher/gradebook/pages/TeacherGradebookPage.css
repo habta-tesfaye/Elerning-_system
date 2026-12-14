@@ -1,0 +1,156 @@
+
+.teacher-gradebook-page {
+    padding: 25px;
+    width: 100%;
+    color: #1e293b;
+}
+
+.teacher-gradebook-page h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+/* Gradebook Summary */
+.gradebook-summary {
+    margin-bottom: 30px;
+}
+
+.gradebook-summary h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.gradebook-summary > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.summary-card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+/* Gradebook Table */
+.gradebook-table {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.gradebook-table h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.gradebook-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.gradebook-table th,
+.gradebook-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.gradebook-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gradebook-table td {
+    font-size: 14px;
+    color: #334155;
+}
+
+.gradebook-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.gradebook-table button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.gradebook-table button:hover {
+    background: #1d4ed8;
+}
+
+/* Student Assessment Details */
+.student-assessment-details {
+    margin-top: 25px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.student-assessment-details h3 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.student-assessment-details h4 {
+    font-size: 16px;
+    color: #2563eb;
+    margin: 20px 0 10px;
+}
+
+.student-assessment-details p {
+    margin: 8px 0;
+    color: #475569;
+}
+
+/* Loading and Error */
+.teacher-gradebook-page > p {
+    padding: 20px;
+    color: #475569;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .teacher-gradebook-page {
+        padding: 15px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-gradebook-page h1 {
+        font-size: 23px;
+    }
+}

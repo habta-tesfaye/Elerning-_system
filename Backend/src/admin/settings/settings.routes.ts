@@ -4,6 +4,7 @@ import { Router } from "express";
 import {
     getSettings,
     getSetting,
+    getPublicGeneralSettings,
     addSetting,
     editSetting,
     removeSetting
@@ -13,6 +14,9 @@ import { authMiddleware } from "../../middleware/auth.middleware.js";
 import { allowRoles } from "../../middleware/role.middleware.js";
 
 const router = Router();
+
+// Public general settings for the website header and home page
+router.get("/public/general", getPublicGeneralSettings);
 
 // Only authenticated administrators can access settings
 router.use(authMiddleware, allowRoles("admin"));
