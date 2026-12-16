@@ -1,3 +1,4 @@
+
 import pool from "../../config/database.js";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
@@ -18,6 +19,8 @@ export const getStudentExams = async (studentId: number) => {
             ex.start_time,
             ex.end_time,
             ex.status AS exam_status,
+            ex.exam_type,
+            ex.exam_file_url,
 
             c.course_code,
             c.course_title,
@@ -85,6 +88,8 @@ export const getStudentExamById = async (
             ex.start_time,
             ex.end_time,
             ex.status AS exam_status,
+            ex.exam_type,
+            ex.exam_file_url,
 
             c.course_code,
             c.course_title
@@ -250,13 +255,14 @@ export const startStudentExam = async (
         [examId, studentId]
     );
 
-  const latestAttempt = attemptRows[0];
+    const latestAttempt = attemptRows[0];
 
-if (!latestAttempt) {
-    throw new Error("Unable to retrieve latest exam attempt");
-}
+    if (!latestAttempt) {
+        throw new Error("Unable to retrieve latest exam attempt");
+    }
 
-const attemptNumber = Number(latestAttempt.latestAttempt) + 1;
+    const attemptNumber = Number(latestAttempt.latestAttempt) + 1;
+
     // Create a new attempt.
     const [result] = await pool.query<ResultSetHeader>(
         `INSERT INTO exam_attempts (

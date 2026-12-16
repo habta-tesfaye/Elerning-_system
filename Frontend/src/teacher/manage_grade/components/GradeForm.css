@@ -1,88 +1,213 @@
 
 .grade-form-container {
     width: 100%;
-    max-width: 650px;
-    margin: 20px auto;
-    padding: 20px;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
 }
 
 .grade-form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    background: #ffffff;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    gap: 22px;
 }
 
-.grade-form h2 {
-    color: #1e40af;
-    text-align: center;
-    margin-bottom: 15px;
+.grade-form-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-.grade-form label {
-    font-weight: 600;
-    color: #374151;
+.grade-form-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 12px;
 }
 
-.grade-form input,
-.grade-form textarea {
+.grade-form-header h2 {
+    margin: 0 0 6px;
+    color: #1e293b;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.grade-form-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.grade-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.grade-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.grade-form-field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.grade-form-field input,
+.grade-form-field select,
+.grade-form-field textarea {
     width: 100%;
-    padding: 11px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    color: #1e293b;
     font-size: 14px;
     outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.grade-form input:focus,
-.grade-form textarea:focus {
+.grade-form-field input:focus,
+.grade-form-field select:focus,
+.grade-form-field textarea:focus {
     border-color: #2563eb;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-.grade-form textarea {
-    min-height: 100px;
+.grade-form-field textarea {
     resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
 }
+
+/* Automatic grade result */
+
+.grade-result-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+}
+
+.grade-result-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 10px;
+}
+
+.grade-result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.grade-result-info span,
+.grade-percentage span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.grade-result-info strong {
+    color: #1d4ed8;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.grade-percentage {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-left: auto;
+    text-align: right;
+}
+
+.grade-percentage strong {
+    color: #1e293b;
+    font-size: 21px;
+}
+
+/* Form buttons */
 
 .grade-form-actions {
     display: flex;
+    justify-content: flex-end;
     gap: 12px;
-    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
 }
 
 .grade-save-btn,
 .grade-cancel-btn {
-    padding: 11px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 650;
     cursor: pointer;
-    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .grade-save-btn {
     background: #2563eb;
-    color: white;
+    color: #ffffff;
 }
 
 .grade-save-btn:hover {
     background: #1d4ed8;
+    transform: translateY(-1px);
 }
 
 .grade-cancel-btn {
-    background: #e5e7eb;
-    color: #374151;
+    background: #f1f5f9;
+    color: #475569;
 }
 
 .grade-cancel-btn:hover {
-    background: #d1d5db;
+    background: #e2e8f0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
+    .grade-form-container {
+        padding: 18px;
+    }
+
+    .grade-form-grid {
+        grid-template-columns: 1fr;
+    }
+
     .grade-form-actions {
         flex-direction: column;
+    }
+
+    .grade-save-btn,
+    .grade-cancel-btn {
+        width: 100%;
     }
 }

@@ -1,0 +1,142 @@
+
+.assignment-form-container {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 4px 15px rgba(20, 40, 70, 0.05);
+}
+
+.assignment-form-heading {
+    margin-bottom: 24px;
+}
+
+.assignment-form-heading h2 {
+    color: #172b4d;
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.assignment-form-heading p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.assignment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.assignment-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.assignment-form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.assignment-form-group textarea,
+.assignment-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.assignment-form-group textarea {
+    resize: vertical;
+    min-height: 160px;
+    line-height: 1.6;
+}
+
+.assignment-form-group textarea:focus,
+.assignment-form-group input:focus {
+    border-color: #2457a6;
+    box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.1);
+}
+
+.assignment-form-group textarea:disabled,
+.assignment-form-group input:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+.assignment-form-group small {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.assignment-form-message {
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.assignment-form-message.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.assignment-form-message.success {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.assignment-form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.assignment-submit-button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    background: #2457a6;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.assignment-submit-button:hover:not(:disabled) {
+    background: #173e7c;
+}
+
+.assignment-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .assignment-form-container {
+        padding: 18px;
+    }
+
+    .assignment-form-actions {
+        justify-content: stretch;
+    }
+
+    .assignment-submit-button {
+        width: 100%;
+    }
+}

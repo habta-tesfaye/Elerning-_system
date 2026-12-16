@@ -9,7 +9,7 @@ import "./CreateGradePage.css";
 function CreateGradePage() {
     const navigate = useNavigate();
 
-    const handleSubmit = (grade: Grade) => {
+    const handleSubmit = async (grade: Grade): Promise<void> => {
         console.log("New grade:", grade);
 
         // API integration will be added next.
@@ -24,6 +24,8 @@ function CreateGradePage() {
         <div className="create-grade-page">
             <GradeForm
                 grade={null}
+                courseId={2}
+                saving={false}
                 onSubmit={handleSubmit}
                 onCancel={handleCancel}
             />

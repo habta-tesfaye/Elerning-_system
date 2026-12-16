@@ -1,0 +1,867 @@
+﻿React.js • Node.js • Express.js — Beginner Study Guide Page 1
+COMPLETE BEGINNER STUDY GUIDE
+React.js, Node.js & Express.js
+Concepts • Packages • 3+ practical examples • Code • Diagrams • Project setup
+USER / BROWSER
+REACT FRONTEND
+EXPRESS API
+NODE.JS RUNTIME
+DATABASE
+Axios / fetch request
+Routes + middleware
+JavaScript execution
+MongoDB / MySQL etc.
+Purpose: A step-by-step reference for learning frontend and backend JavaScript. Every major concept and listed
+package includes a simple explanation and at least three use cases.
+Prepared as beginner-friendly learning notes
+
+-- 1 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 2
+How to use these notes
+Read the sections in order. For each package, first understand the purpose, then study the three examples, and finally try
+the installation command. You do not need to install every package in every project.
+Table of contents
+• Part 1 — React.js: definition, concepts, hooks, packages and examples
+• Part 2 — Node.js: definition, core concepts and packages
+• Part 3 — Express.js: definition, routing, middleware, HTTP methods and packages
+• Part 4 — How React, Node and Express work together
+• Part 5 — Project structure and complete connection example
+• Part 6 — npm commands, learning order and glossary
+Important note
+React is a frontend library. Node.js is a JavaScript runtime. Express.js is a backend framework that runs on Node.js.
+Some packages appear in both the Node.js and Express.js sections because they are commonly used together.
+PART 1 — REACT.JS
+1. What is React?
+React is a JavaScript library used to build the frontend (the part of a website users see and interact with). It helps
+developers create reusable pieces called components.
+• A login page with email and password fields.
+• A student registration form with name, ID and department.
+• An online shopping page with product cards, prices and an Add to Cart button.
+2. How to create a React project
+Create and run a React app with Vite
+npm create vite@latest my-react-app -- --template react
+cd my-react-app
+npm install
+npm run dev
+Vite creates the project and starts a local development server. The terminal displays a local address, commonly
+http://localhost:5173.
+3. Important React concepts
+Component
+A component is a reusable part of the user interface.
+• Navbar component displays links at the top of a website.
+• Footer component displays contact information at the bottom.
+• Login component displays email and password fields.
+Component — short code example
+function Welcome() {
+return <h1>Welcome to My Website</h1>;
+}
+export default Welcome;
+JSX
+
+-- 2 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 3
+JSX is a syntax that lets you write HTML-like elements inside JavaScript.
+• A heading such as My Website.
+• A button such as Login.
+• A paragraph such as Welcome Student.
+JSX — short code example
+const title = <h1>My Website</h1>;
+const button = <button>Login</button>;
+const message = <p>Welcome Student</p>;
+Props
+Props are values passed from a parent component to a child component. Props are read-only inside the child.
+• Send a student's name to a Student component.
+• Send a product price to a Product component.
+• Send a profile image URL to a Profile component.
+Props — short code example
+function Student(props) {
+return <h2>Student: {props.name}</h2>;
+}
+function App() {
+return <Student name="Abebe" />;
+}
+export default App;
+State
+State is data stored by a component. When state changes, React updates the affected user interface.
+• A counter changes from 0 to 1.
+• A shopping cart quantity changes when a user adds an item.
+• A password visibility setting changes between hidden and visible.
+State — short code example
+import { useState } from "react";
+function App() {
+const [count, setCount] = useState(0);
+return (
+<>
+<h1>{count}</h1>
+<button onClick={() => setCount(count + 1)}>
+Increase
+</button>
+</>
+);
+}
+Hooks
+Hooks are React functions that let function components use features such as state and effects.
+• useState stores a form's current input.
+• useEffect loads student data when a page opens.
+• useContext shares a logged-in user's details across components.
+Hooks — short code example
+import { useState, useEffect, useContext } from "react";
+// useState: const [name, setName] = useState("");
+// useEffect: useEffect(() => { /* load data */ }, []);
+// useContext: const user = useContext(UserContext);
+useState
+useState creates a state value and a function to update it.
+
+-- 3 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 4
+• Store the text entered in a search box.
+• Store whether a menu is open or closed.
+• Store the number of products in a cart.
+useState — short code example
+const [name, setName] = useState("");
+const [isOpen, setIsOpen] = useState(false);
+const [quantity, setQuantity] = useState(1);
+useEffect
+useEffect runs side-effect code, often after a component renders. A dependency array controls when it runs.
+• Fetch student records when a page first opens.
+• Update the browser title when the page title changes.
+• Subscribe to an event and clean it up when a component is removed.
+useEffect — short code example
+useEffect(() => {
+document.title = "Student Dashboard";
+}, []);
+useContext
+useContext reads a value from a React context, helping share data without passing props through every level.
+• Share the current user's account information.
+• Share the selected light or dark theme.
+• Share the current language across pages.
+useContext — short code example
+const theme = useContext(ThemeContext);
+// Use theme inside the component to choose a theme.
+4. Common React packages
+react
+Purpose: The core React library used to define components and build interfaces.
+• Create a login component.
+• Create a dashboard component.
+• Create a student profile component.
+Installation
+npm install react
+react-dom
+Purpose: Connects React to the browser DOM and displays the app in a web page.
+• Render the login screen in the browser.
+• Render a navigation bar.
+• Render a dashboard into the root HTML element.
+Installation
+npm install react-dom
+react-router-dom
+Purpose: Provides client-side navigation between React pages.
+• Home page at /.
+• Login page at /login.
+
+-- 4 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 5
+• Student details page at /students/12.
+Installation
+npm install react-router-dom
+axios
+Purpose: Sends HTTP requests from a frontend or Node application to an API.
+• GET a list of students.
+• POST a login form to the backend.
+• DELETE a selected product through an API.
+Installation
+npm install axios
+lucide-react
+Purpose: Provides a set of clean, consistent interface icons as React components.
+• User icon beside a profile link.
+• Search icon in a search field.
+• Trash icon on a delete button.
+Installation
+npm install lucide-react
+react-icons
+Purpose: Provides icon components from several popular icon collections.
+• Facebook icon on a social link.
+• WhatsApp icon on a contact button.
+• Home icon in a navigation menu.
+Installation
+npm install react-icons
+react-hook-form
+Purpose: Helps manage form values, submission and validation with less repetitive code.
+• Login form with email and password.
+• Student registration form.
+• Employee information form.
+Installation
+npm install react-hook-form
+yup
+Purpose: A schema validation library often used to define form rules.
+• Require an email address.
+• Require a password with a minimum length.
+• Require a student's name.
+Installation
+npm install yup
+zod
+Purpose: A schema validation library that checks whether data matches defined rules.
+• Check that age is a number.
+
+-- 5 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 6
+• Check that an email has a valid format.
+• Check that a username is not empty.
+Installation
+npm install zod
+@reduxjs/toolkit
+Purpose: A recommended set of tools for writing Redux state-management logic.
+• Manage logged-in user information.
+• Manage shopping cart products.
+• Manage application notifications.
+Installation
+npm install @reduxjs/toolkit
+react-redux
+Purpose: Connects React components to a Redux store.
+• Read the current user from the store.
+• Dispatch an action to add a cart item.
+• Read shared application settings.
+Installation
+npm install react-redux
+zustand
+Purpose: A small state-management library with a simple store API.
+• Keep login status available to many components.
+• Store the selected dark or light mode.
+• Share shopping cart information.
+Installation
+npm install zustand
+bootstrap
+Purpose: A CSS framework with ready-made layout, styling and UI components.
+• Create styled buttons.
+• Create a responsive navigation bar.
+• Create a responsive table.
+Installation
+npm install bootstrap
+tailwindcss
+Purpose: A utility-first CSS framework for styling by combining small utility classes.
+• Set text color and size.
+• Add padding, margin and background colors.
+• Build responsive columns and layouts.
+Installation
+npm install tailwindcss
+recharts
+Purpose: A charting library for building charts in React.
+
+-- 6 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 7
+• Show student performance by subject.
+• Show monthly sales in a bar chart.
+• Show employee attendance trends.
+Installation
+npm install recharts
+5. Small React visual example
+A product card is a common component in an online shop. It can show a picture, product name, price and action button.
+PRODUCT CARD
+[ Product image ]
+Wireless Headphones
+Price: $35.00
+[ Add to cart ]
+Example component code
+function ProductCard() {
+return (
+<div>
+<img src="/headphones.jpg" alt="Headphones" width="120" />
+<h3>Wireless Headphones</h3>
+<p>$35.00</p>
+<button>Add to cart</button>
+</div>
+);
+}
+
+-- 7 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 8
+PART 2 — NODE.JS
+1. What is Node.js?
+Node.js is a JavaScript runtime environment. It lets JavaScript run outside a web browser, for example on a server or in
+command-line tools.
+• Create a backend server for a student management system.
+• Connect an application to a database using a suitable driver or library.
+• Build an API used by a website or mobile application.
+2. Install Node.js
+Download the installer from https://nodejs.org/. Choose an appropriate supported LTS version for most learning and
+production projects.
+Check Node.js and npm versions
+node -v
+npm -v
+3. Important Node.js concepts
+npm (Node Package Manager)
+npm installs and manages packages and project dependencies.
+• npm install express installs Express.
+• npm install axios installs Axios.
+• npm uninstall express removes Express from the project.
+Modules
+Modules let code be split into separate files and reused.
+• user module contains user-related functions.
+• student module contains student-related functions.
+• product module contains product-related functions.
+File System (fs)
+The built-in fs module reads, creates, updates and deletes files.
+• Read a text file containing settings.
+• Create a log file.
+• Delete a temporary file.
+HTTP
+HTTP is the request-response protocol commonly used by browsers, APIs and servers.
+• A browser requests a webpage.
+• React requests student data from an API.
+• A server responds with JSON data.
+Events
+Events let code respond when a particular action or event occurs.
+• A user clicks a button in a browser-based interface.
+• A server receives a request event.
+
+-- 8 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 9
+• A stream reports that a file has finished loading.
+Asynchronous programming
+Asynchronous operations allow Node.js to continue handling other work while waiting for tasks such as file or network
+operations.
+• Read a file while other requests are handled.
+• Wait for a database query without blocking the event loop.
+• Send an email through a service while the server handles other requests.
+Promises
+A Promise represents the eventual result of an asynchronous operation: fulfilled, rejected or pending.
+• A database connection succeeds.
+• An API request returns student data.
+• A file upload operation completes or fails.
+Async/Await
+async and await provide a readable way to work with Promises.
+• Get users from a database.
+• Check whether a username already exists.
+• Retrieve product information from an API.
+Environment variables
+Environment variables store configuration outside the source code, often in a local .env file during development.
+• Store the server port number.
+• Store a database connection string.
+• Store a secret used to sign authentication tokens.
+File System example
+const fs = require("fs");
+fs.writeFileSync("message.txt", "Hello Node.js");
+const data = fs.readFileSync("message.txt", "utf8");
+console.log(data);
+Async/Await example
+async function getUsers() {
+const response = await fetch(
+"https://jsonplaceholder.typicode.com/users"
+);
+const data = await response.json();
+console.log(data);
+}
+getUsers();
+4. Common Node.js packages
+express
+Purpose: A web framework for creating servers, routes and APIs.
+• Create a student management API.
+• Create a login endpoint.
+• Create a product management API.
+Installation
+
+-- 9 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 10
+npm install express
+nodemon
+Purpose: A development tool that restarts the Node server when watched files change.
+• Restart after editing server.js.
+• Restart after changing a route file.
+• Restart after changing a controller.
+Installation
+npm install --save-dev nodemon
+dotenv
+Purpose: Loads environment variables from a .env file into process.env.
+• Store a database URL.
+• Store the server port.
+• Store a JWT secret.
+Installation
+npm install dotenv
+mongoose
+Purpose: An object data modeling (ODM) library for working with MongoDB.
+• Save student documents.
+• Find employee records.
+• Update product information.
+Installation
+npm install mongoose
+mysql2
+Purpose: A Node.js driver for connecting to MySQL databases.
+• Insert student information into MySQL.
+• Retrieve customer information.
+• Update employee salary records.
+Installation
+npm install mysql2
+pg
+Purpose: A Node.js client for PostgreSQL databases.
+• Save user accounts.
+• Retrieve orders.
+• Update customer records.
+Installation
+npm install pg
+bcrypt
+Purpose: Hashes passwords so applications do not store plain-text passwords.
+• Hash a password during registration.
+• Compare a submitted login password with a stored hash.
+• Create a new hash when a user changes their password.
+
+-- 10 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 11
+Installation
+npm install bcrypt
+jsonwebtoken
+Purpose: Creates and verifies JSON Web Tokens commonly used in token-based authentication.
+• Create a token after successful login.
+• Verify a token on a protected API route.
+• Read trusted claims from a verified token.
+Installation
+npm install jsonwebtoken
+cors
+Purpose: Provides middleware to configure Cross-Origin Resource Sharing rules.
+• Allow a known React frontend to call the API.
+• Allow a frontend hosted on a different approved domain.
+• Restrict browser access to approved origins.
+Installation
+npm install cors
+multer
+Purpose: Express middleware for handling multipart/form-data, commonly used for file uploads.
+• Upload a student photograph.
+• Upload a PDF certificate.
+• Upload an employee profile image.
+Installation
+npm install multer
+cookie-parser
+Purpose: Parses cookies from the Cookie header and makes them available on the request.
+• Read a session cookie.
+• Read an authentication cookie.
+• Read a saved preference cookie.
+Installation
+npm install cookie-parser
+morgan
+Purpose: HTTP request logger middleware for Node.js web applications.
+• Log GET requests.
+• Log POST requests.
+• Log response status codes and request times.
+Installation
+npm install morgan
+helmet
+Purpose: Adds HTTP headers that help improve an Express application's security posture.
+• Set security-related HTTP headers.
+• Configure content security policy when appropriate.
+
+-- 11 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 12
+• Reduce exposure to some browser-based attacks.
+Installation
+npm install helmet
+uuid
+Purpose: Generates unique identifiers.
+• Generate an ID for a user record.
+• Generate an ID for an order.
+• Generate an ID for an uploaded document.
+Installation
+npm install uuid
+
+-- 12 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 13
+PART 3 — EXPRESS.JS
+1. What is Express.js?
+Express.js is a web framework built on Node.js. It makes it easier to create HTTP servers, routes, middleware and REST
+APIs.
+• Create an API for registering students.
+• Create an API for logging users in.
+• Create an API for adding and listing products.
+2. Install Express
+Create an Express backend
+mkdir backend
+cd backend
+npm init -y
+npm install express
+npm install --save-dev nodemon
+3. Important Express concepts
+Server
+A server receives client requests and sends responses.
+• A student management server.
+• A hospital management server.
+• An online shopping server.
+Routing
+Routing maps an HTTP method and URL path to the code that handles the request.
+• GET /students returns student records.
+• GET /users returns user records.
+• GET /products returns product records.
+Middleware
+Middleware is a function that can inspect or change a request or response, end the response, or pass control onward
+with next().
+• Check whether a user is authenticated.
+• Validate request data before saving it.
+• Log incoming requests for debugging.
+Request (req)
+The request object contains information about the incoming HTTP request.
+• Read a username submitted in a login body.
+• Read a student ID from a URL parameter.
+• Read filters such as page number from query parameters.
+Response (res)
+The response object is used to send a result back to the client.
+• Send a success message.
+• Send student data as JSON.
+
+-- 13 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 14
+• Send an error response with an appropriate status code.
+REST API
+A REST-style API exposes resources through URLs and uses HTTP methods to act on those resources.
+• A React site gets student data from Express.
+• A mobile app retrieves product data from a server.
+• An online shop sends an order to the backend.
+Error handling
+Error handling catches and responds to problems so the application can return a controlled response.
+• A user enters an incorrect password.
+• A database connection fails.
+• A requested student record does not exist.
+4. HTTP methods
+Method Meaning Three simple examples
+GET Read or retrieve a resource. Get all students; get all products; get one employee.
+POST Create a resource or trigger an operation.	Register a student; create a user; add a product.
+PUT Replace or fully update a resource.	Replace editable student details; update an employee record; replace product details.
+PATCH Partially update a resource. Change only a student's name; change only an employee email; change only a product price.
+DELETE Delete a resource. Delete a student; delete an employee; delete a product.
+CLIENT REQUEST GET /students POST /students DELETE /students/7
+READ
+Return records
+CREATE
+Save new record
+DELETE
+Remove record
+A route combines a method and a path. The server chooses the handler that matches the incoming request.
+5. Basic Express server
+Basic server example
+const express = require("express");
+const app = express();
+app.use(express.json());
+app.get("/", (req, res) => {
+res.send("Welcome to Express.js");
+});
+app.get("/users", (req, res) => {
+res.json([
+{ id: 1, name: "Abebe" },
+{ id: 2, name: "Kebede" }
+]);
+});
+app.listen(5000, () => {
+
+-- 14 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 15
+console.log("Server running on port 5000");
+});
+Run it with node server.js, then open http://localhost:5000 in a browser. The /users route returns JSON at
+http://localhost:5000/users.
+6. Common Express packages
+express
+Purpose: The framework that provides server, routing and middleware features.
+• Create routes.
+• Create API endpoints.
+• Handle incoming HTTP requests.
+Installation
+npm install express
+cors
+Purpose: Configures which browser origins may read responses from the backend.
+• Allow React running on port 5173 to call Express on port 5000.
+• Allow a separately hosted approved frontend.
+• Restrict browser access to approved origins.
+Installation
+npm install cors
+dotenv
+Purpose: Loads application configuration from environment variables.
+• PORT=5000.
+• MONGO_URI=your_database_url.
+• JWT_SECRET=your_secret_value.
+Installation
+npm install dotenv
+mongoose
+Purpose: Connects an Express application to MongoDB and defines document models.
+• Define a Student model.
+• Save student records.
+• Find and update student records.
+Installation
+npm install mongoose
+mysql2
+Purpose: Connects an Express application to a MySQL database.
+• Create student records.
+• Retrieve customer records.
+• Update employee records.
+Installation
+npm install mysql2
+bcrypt
+
+-- 15 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 16
+Purpose: Hashes passwords before storing them and compares a submitted password with a stored hash.
+• Hash a password during registration.
+• Compare a password during login.
+• Hash a replacement password securely.
+Installation
+npm install bcrypt
+jsonwebtoken
+Purpose: Creates and verifies tokens used to identify authenticated users.
+• Create a token after login.
+• Verify a token before a protected route runs.
+• Read a verified user's ID from token claims.
+Installation
+npm install jsonwebtoken
+multer
+Purpose: Processes uploaded files sent as multipart/form-data.
+• Upload profile photographs.
+• Upload PDF certificates.
+• Upload supporting documents.
+Installation
+npm install multer
+express-validator
+Purpose: Provides middleware and tools to validate and sanitize incoming request data.
+• Check email format.
+• Check password length.
+• Check required student fields.
+Installation
+npm install express-validator
+cookie-parser
+Purpose: Reads cookies from incoming requests.
+• Read authentication cookies.
+• Read session cookies.
+• Read preference cookies.
+Installation
+npm install cookie-parser
+helmet
+Purpose: Adds security-related HTTP headers to an Express app.
+• Set security headers.
+• Configure a content security policy.
+• Reduce exposure to certain browser-based attacks.
+Installation
+npm install helmet
+
+-- 16 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 17
+morgan
+Purpose: Logs incoming HTTP requests and response details.
+• Record GET requests.
+• Record POST requests.
+• Record response status codes.
+Installation
+npm install morgan
+
+-- 17 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 18
+PART 4 — HOW REACT, NODE.JS AND EXPRESS
+WORK TOGETHER
+1. Difference between the three
+Technology Type Main purpose Simple example
+React JavaScript UI library Builds the frontend. A student registration screen.
+Node.js JavaScript runtime Runs JavaScript outside the browser. Runs server-side JavaScript.
+Express.js Node.js web framework Builds backend servers and APIs. A route that returns student records.
+2. Example: Student Management System
+Imagine a school needs a website to register students, view student records and update student details.
+React frontend
+• Displays the student registration form.
+• Displays the list of students.
+• Displays one student's details and edit controls.
+Express.js API
+• Creates routes such as GET /api/students.
+• Receives registration information through POST /api/students.
+• Returns student information to the frontend as JSON.
+Node.js runtime
+• Runs the Express application.
+• Executes backend JavaScript.
+• Runs database and other server-side operations through packages.
+Database
+• Stores student names.
+• Stores student IDs and departments.
+• Stores other student records such as contact details.
+
+-- 18 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 19
+USER / BROWSER
+REACT FRONTEND
+EXPRESS API
+NODE.JS RUNTIME
+DATABASE
+Axios / fetch request
+Routes + middleware
+JavaScript execution
+MongoDB / MySQL etc.
+3. How the request-response flow works
+1. A student opens the React website in a browser.
+2. The user fills in the registration form and clicks Submit.
+3. React sends the form data to an Express API, often using Axios or fetch.
+4. Express receives the request and can validate it using middleware.
+5. The backend uses Node.js code and a database package to save the record.
+6. The server sends a success response or an error response.
+7. React reads the response and updates what the user sees.
+4. Project folder structure
+Suggested project structure
+my-fullstack-project/
+|
+|-- frontend/
+| |-- public/
+| |-- src/
+| | |-- components/
+| | |-- pages/
+| | |-- App.jsx
+| | |-- main.jsx
+| |-- package.json
+|
+|-- backend/
+|-- routes/
+|-- controllers/
+|-- models/
+|-- middleware/
+|-- server.js
+|-- package.json
+|-- .env
+What the folders mean: components contains reusable React UI pieces; pages contains page-level screens; routes
+defines API URLs; controllers contains request-handling logic; models define database data structures; middleware
+contains reusable request-processing functions.
+5. Connect React to Express using Axios
+Backend installation
+Install backend packages
+
+-- 19 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 20
+cd backend
+npm init -y
+npm install express cors dotenv
+Backend code — server.js
+Express API example
+const express = require("express");
+const cors = require("cors");
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.get("/api/message", (req, res) => {
+res.json({
+message: "Hello from Express Backend!"
+});
+});
+app.listen(5000, () => {
+console.log("Backend running on port 5000");
+});
+Frontend installation
+Install Axios in the React project
+cd frontend
+npm install axios
+React code — App.jsx
+React API request example
+import { useEffect, useState } from "react";
+import axios from "axios";
+function App() {
+const [message, setMessage] = useState("");
+useEffect(() => {
+axios
+.get("http://localhost:5000/api/message")
+.then((response) => {
+setMessage(response.data.message);
+})
+.catch((error) => {
+console.error("Could not load message:", error);
+});
+}, []);
+return <h1>{message || "Loading..."}</h1>;
+}
+export default App;
+Expected result in the browser: Hello from Express Backend!
+For a real project, configure CORS to allow only the frontend origins you trust. Do not put database passwords or JWT
+secrets in React frontend code.
+PART 5 — IMPORTANT NPM COMMANDS
+Command Purpose Example
+npm init -y Creates package.json with default values. Start a new backend project.
+npm install Installs dependencies listed in package.json. Set up a cloned project.
+npm install express Installs Express. Build an API server.
+npm install axios Installs Axios. Call an API from React.
+npm uninstall express Removes Express from the project. Remove a package no longer needed.
+
+-- 20 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 21
+Command Purpose Example
+npm update Updates packages within allowed version ranges. Update project dependencies.
+npm list Lists installed packages. Check what is installed.
+npm run dev Runs the script named dev in package.json. Start a Vite or Nodemon development task.
+npm start Runs the script named start in package.json. Start an app using its start script.
+node server.js Runs the JavaScript file directly with Node.js. Start a basic backend server.
+Useful package.json scripts
+Example scripts section
+{
+"scripts": {
+"start": "node server.js",
+"dev": "nodemon server.js"
+}
+}
+After adding these scripts, use npm start for the normal start command or npm run dev for the development command.
+Nodemon must be installed for the second command.
+PART 6 — RECOMMENDED LEARNING ORDER
+1. HTML
+Learn page structure: headings, paragraphs, forms and images.
+2. CSS
+Learn styling: colors, spacing, layout and responsive design.
+3. JavaScript
+Learn variables, functions, arrays, objects, events, modules, Promises and async/await.
+4. React
+Learn components, JSX, props, state, hooks, forms and routing.
+5. Node.js
+Learn npm, modules, file handling, asynchronous code and environment variables.
+6. Express.js
+Learn servers, routes, middleware, request/response objects and REST APIs.
+7. Database
+Learn how to store and retrieve data using MongoDB, MySQL or PostgreSQL.
+8. Axios / fetch
+Learn how the frontend sends requests to the backend.
+9. Authentication
+Learn password hashing, login, sessions or JWT, and protected routes.
+10. Full-stack projects
+Build complete applications that connect frontend, backend and database.
+Beginner project ideas
+• Student management system: register students, list students, edit details and delete records.
+
+-- 21 of 22 --
+
+React.js • Node.js • Express.js — Beginner Study Guide Page 22
+• To-do list: create tasks, mark tasks complete, edit tasks and remove tasks.
+• Product inventory: add products, update stock, search products and view product details.
+• Employee management: register employees, view departments, update contact details and manage records.
+• Simple online shop: show products, add items to a cart and submit an order.
+Quick glossary
+Term Simple meaning
+Frontend The part of an application users see and interact with.
+Backend The server-side code that processes requests and application rules.
+API A defined way for software applications to communicate.
+Database An organized place to store and retrieve information.
+Package Reusable code that can be installed in a project.
+Dependency A package that a project relies on.
+Route A URL path and method handled by the server.
+Middleware A function that runs in the request-response process.
+JSON A common text format for exchanging structured data.
+Authentication Checking who a user is.
+Authorization Checking what an authenticated user is allowed to do.
+CRUD Create, Read, Update and Delete — common data operations.
+Final advice
+Do not try to memorize every package. First understand the problem each package solves, then practice it in a small
+project. Start with a simple React page, connect it to one Express route, and then add a database. Install packages only
+when your project needs them.
+Learning reminder: package versions and setup commands can change. Check each package's official documentation when starting a
+new project.
+
+-- 22 of 22 --

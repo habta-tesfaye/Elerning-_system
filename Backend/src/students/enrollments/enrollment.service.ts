@@ -43,7 +43,7 @@ export const enrollStudentInCourse = async (
         throw new Error("This course is not available for enrollment.");
     }
 
-    // 4. Check whether the student is already enrolled.
+    // 4. Check existing enrollment.
     const [enrollmentRows] = await pool.query<RowDataPacket[]>(
         `SELECT enrollment_id, status
          FROM enrollments
@@ -83,5 +83,50 @@ export const enrollStudentInCourse = async (
 
     return {
         message: "Course enrollment successful."
+    };
+};
+
+// Unenroll a student from a course.
+export const unenrollStudentFromCourse = async (
+    studentId: number,
+    courseId: number
+) => {
+    // 1. Find the student's enrollment.
+    const [enrollmentRows] = await pool.query<RowDataPacket[]>(
+        `SELECT enrollment_id, status
+         FROM enrollments
+         WHERE student_id = ?
+         AND course_id = ?
+         LIMIT 1`,
+        [studentId, courseId]
+    );
+
+    const enrollment = enrollmentRows[0];
+
+    if (!enrollment) {
+        throw new Error("You are not enrolled in this course.");
+    }
+
+    // 2. Check whether already cancelled.
+    if (enrollment.status === "cancelled") {
+        throw new Error("You have already unenrolled from this course.");
+    }
+
+    // 3. Preserve completed courses and their academic records.
+    if (enrollment.status === "completed") {
+        throw new Error("You cannot unenroll from a completed course.");
+    }
+
+    // 4. Change enrollment status to cancelled.
+    await pool.query<ResultSetHeader>(
+        `UPDATE enrollments
+         SET status = 'cancelled'
+         WHERE enrollment_id = ?
+         AND student_id = ?`,
+        [enrollment.enrollment_id, studentId]
+    );
+
+    return {
+        message: "You have successfully unenrolled from this course."
     };
 };

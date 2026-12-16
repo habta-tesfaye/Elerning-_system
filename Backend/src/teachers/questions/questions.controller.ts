@@ -1,15 +1,21 @@
 
 import type { Request, Response } from "express";
 import path from "node:path";
+
 import {
     createQuestion,
     getExamQuestions,
     getQuestionById,
     updateQuestion,
-    deleteQuestion
+    deleteQuestion,
+    checkExamOwnership,
+    updateQuestionReviewStatus
 } from "./questions.service.js";
-import { checkExamOwnership } from "./questions.service.js";
+
 import type { QuestionInput } from "./questions.service.js";
+
+import { getExamById } from "../exame/exams.service.js";
+import { extractPdfText } from "./questions.pdf.service.js";
 
 // Get logged-in teacher ID
 function getTeacherId(req: Request): number | null {
@@ -81,7 +87,6 @@ export async function createTeacherQuestion(
             message: "Question created successfully",
             data: question
         });
-
     } catch (error) {
         const message =
             error instanceof Error
@@ -128,7 +133,6 @@ export async function listTeacherQuestions(
             total: questions.length,
             data: questions
         });
-
     } catch (error) {
         const message =
             error instanceof Error
@@ -176,7 +180,6 @@ export async function getTeacherQuestion(
             success: true,
             data: question
         });
-
     } catch (error) {
         const message =
             error instanceof Error
@@ -226,7 +229,6 @@ export async function updateTeacherQuestion(
             message: "Question updated successfully",
             data: question
         });
-
     } catch (error) {
         const message =
             error instanceof Error
@@ -274,7 +276,6 @@ export async function deleteTeacherQuestion(
             success: true,
             message: result.message
         });
-
     } catch (error) {
         const message =
             error instanceof Error
@@ -287,12 +288,15 @@ export async function deleteTeacherQuestion(
         });
     }
 }
-// Upload question attachment
 
-export async function uploadQuestionAttachment(req: Request, res: Response) {
+// Upload question attachment
+export async function uploadQuestionAttachment(
+    req: Request,
+    res: Response
+) {
     try {
         const teacherId = getTeacherId(req);
-        const examId = Number(req.params.examId);
+        const examId = getExamId(req);
 
         if (!teacherId) {
             return res.status(401).json({
@@ -301,14 +305,17 @@ export async function uploadQuestionAttachment(req: Request, res: Response) {
             });
         }
 
-        if (!Number.isInteger(examId) || examId <= 0) {
+        if (!examId) {
             return res.status(400).json({
                 success: false,
                 message: "Valid exam ID is required"
             });
         }
 
-        const ownsExam = await checkExamOwnership(teacherId, examId);
+        const ownsExam = await checkExamOwnership(
+            teacherId,
+            examId
+        );
 
         if (!ownsExam) {
             return res.status(404).json({
@@ -324,9 +331,15 @@ export async function uploadQuestionAttachment(req: Request, res: Response) {
             });
         }
 
-        const fileExtension = path.extname(req.file.originalname).toLowerCase();
-        const attachmentType = fileExtension === ".pdf" ? "pdf" : "image";
-        const attachmentUrl = `/uploads/questions/${req.file.filename}`;
+        const fileExtension = path.extname(
+            req.file.originalname
+        ).toLowerCase();
+
+        const attachmentType =
+            fileExtension === ".pdf" ? "pdf" : "image";
+
+        const attachmentUrl =
+            `/uploads/questions/${req.file.filename}`;
 
         return res.status(201).json({
             success: true,
@@ -338,13 +351,150 @@ export async function uploadQuestionAttachment(req: Request, res: Response) {
                 size: req.file.size
             }
         });
-
     } catch (error) {
-        const message = error instanceof Error
-            ? error.message
-            : "Failed to upload attachment";
+        const message =
+            error instanceof Error
+                ? error.message
+                : "Failed to upload attachment";
 
         return res.status(500).json({
+            success: false,
+            message
+        });
+    }
+}
+
+// Approve or reject a question
+export async function reviewTeacherQuestion(
+    req: Request,
+    res: Response
+) {
+    try {
+        const teacherId = getTeacherId(req);
+        const examId = getExamId(req);
+        const questionId = getQuestionId(req);
+
+        if (!teacherId) {
+            return res.status(401).json({
+                success: false,
+                message: "Teacher authentication required"
+            });
+        }
+
+        if (!examId || !questionId) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid exam or question ID"
+            });
+        }
+
+        const { review_status } = req.body as {
+            review_status?: string;
+        };
+
+        if (
+            review_status !== "approved" &&
+            review_status !== "rejected"
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Review status must be approved or rejected"
+            });
+        }
+
+        const question = await updateQuestionReviewStatus(
+            teacherId,
+            examId,
+            questionId,
+            review_status
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: `Question ${review_status} successfully`,
+            data: question
+        });
+    } catch (error) {
+        const message =
+            error instanceof Error
+                ? error.message
+                : "Failed to review question";
+
+        return res.status(400).json({
+            success: false,
+            message
+        });
+    }
+}
+
+// Extract text from uploaded exam PDF
+export async function extractTeacherExamPdf(
+    req: Request,
+    res: Response
+) {
+    try {
+        const teacherId = getTeacherId(req);
+        const examId = getExamId(req);
+
+        if (!teacherId) {
+            return res.status(401).json({
+                success: false,
+                message: "Teacher authentication required"
+            });
+        }
+
+        if (!examId) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid exam ID"
+            });
+        }
+
+        // Verify exam ownership.
+        const exam = await getExamById(
+            teacherId,
+            examId
+        );
+
+        if (!exam.exam_file_url) {
+            return res.status(400).json({
+                success: false,
+                message: "No PDF has been uploaded for this exam"
+            });
+        }
+
+        const fileName = path.basename(
+            exam.exam_file_url
+        );
+
+        const filePath = path.resolve(
+            process.cwd(),
+            "uploads",
+            "questions",
+            fileName
+        );
+
+        const result = await extractPdfText(filePath);
+
+        return res.status(200).json({
+            success: true,
+            message: "PDF text extracted successfully",
+            data: {
+                exam_id: examId,
+                total_pages: result.totalPages,
+                extracted_text: result.text,
+                pages: result.pages
+            }
+        });
+    } catch (error) {
+        console.error("PDF extraction error:", error);
+
+        const message =
+            error instanceof Error
+                ? error.message
+                : "PDF extraction failed";
+
+        return res.status(400).json({
             success: false,
             message
         });

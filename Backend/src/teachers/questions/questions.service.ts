@@ -12,12 +12,19 @@ export type QuestionType =
 // Supported attachment types
 export type AttachmentType = "pdf" | "image" | "url";
 
+// Supported review statuses
+export type ReviewStatus =
+    | "pending"
+    | "approved"
+    | "rejected";
+
 // Question data received from the frontend
 export interface QuestionInput {
     question_text: string;
     question_type: QuestionType;
     options?: string[] | null;
     correct_answer?: string | null;
+    review_status?: ReviewStatus;
     attachment_url?: string | null;
     attachment_type?: AttachmentType | null;
     marks: number;
@@ -32,6 +39,7 @@ interface QuestionRow extends RowDataPacket {
     question_type: QuestionType;
     options: string[] | null;
     correct_answer: string | null;
+    review_status: ReviewStatus;
     attachment_url: string | null;
     attachment_type: AttachmentType | null;
     marks: number;
@@ -101,6 +109,15 @@ function validateQuestion(data: QuestionInput): void {
         )
     ) {
         throw new Error("Question order must be a positive integer");
+    }
+
+    if (
+        data.review_status !== undefined &&
+        !["pending", "approved", "rejected"].includes(
+            data.review_status
+        )
+    ) {
+        throw new Error("Invalid review status");
     }
 
     if (data.question_type === "multiple_choice") {
@@ -199,18 +216,20 @@ export async function createQuestion(
             question_type,
             options,
             correct_answer,
+            review_status,
             attachment_url,
             attachment_type,
             marks,
             question_order
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
             examId,
             data.question_text.trim(),
             data.question_type,
             data.options ? JSON.stringify(data.options) : null,
             data.correct_answer ?? null,
+            data.review_status ?? "approved",
             data.attachment_url ?? null,
             data.attachment_type ?? null,
             Number(data.marks),
@@ -247,6 +266,7 @@ export async function getExamQuestions(
             question_type,
             options,
             correct_answer,
+            review_status,
             attachment_url,
             attachment_type,
             marks,
@@ -324,6 +344,45 @@ export async function updateQuestion(
             data.attachment_type ?? null,
             Number(data.marks),
             data.question_order ?? 1,
+            questionId,
+            examId
+        ]
+    );
+
+    return getQuestionById(
+        teacherId,
+        examId,
+        questionId
+    );
+}
+
+// Approve or reject an extracted question
+export async function updateQuestionReviewStatus(
+    teacherId: number,
+    examId: number,
+    questionId: number,
+    reviewStatus: "approved" | "rejected"
+) {
+    await getQuestionById(
+        teacherId,
+        examId,
+        questionId
+    );
+
+    if (
+        reviewStatus !== "approved" &&
+        reviewStatus !== "rejected"
+    ) {
+        throw new Error("Invalid question review status");
+    }
+
+    await pool.execute<ResultSetHeader>(
+        `UPDATE questions
+         SET review_status = ?
+         WHERE question_id = ?
+           AND exam_id = ?`,
+        [
+            reviewStatus,
             questionId,
             examId
         ]

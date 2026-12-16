@@ -1,6 +1,9 @@
 
 import type { FC } from "react";
+import { Pencil, GraduationCap } from "lucide-react";
+
 import "./GradeTable.css";
+
 export interface Grade {
     grade_id: number;
     student_id: number;
@@ -24,84 +27,126 @@ const GradeTable: FC<GradeTableProps> = ({
     onEdit
 }) => {
     return (
-        <div className="overflow-x-auto rounded-lg bg-white shadow">
+        <div className="grade-table-container">
 
-            <table className="w-full border-collapse text-left">
+            <div className="grade-table-scroll">
 
-                <thead className="bg-gray-100">
-                    <tr>
-                        <th className="p-3">ID</th>
-                        <th className="p-3">Student</th>
-                        <th className="p-3">Course</th>
-                        <th className="p-3">Total Marks</th>
-                        <th className="p-3">Obtained Marks</th>
-                        <th className="p-3">Grade</th>
-                        <th className="p-3">Feedback</th>
-                        <th className="p-3">Action</th>
-                    </tr>
-                </thead>
+                <table className="grade-table">
 
-                <tbody>
-                    {grades.length > 0 ? (
-                        grades.map((grade) => (
-                            <tr
-                                key={grade.grade_id}
-                                className="border-b hover:bg-gray-50"
-                            >
-                                <td className="p-3">
-                                    {grade.grade_id}
-                                </td>
+                    <thead>
+                        <tr>
+                            <th>Grade ID</th>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Total Marks</th>
+                            <th>Obtained Marks</th>
+                            <th>Grade</th>
+                            <th>Feedback</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-                                <td className="p-3">
-                                    {grade.student_email}
-                                </td>
+                    <tbody>
+                        {grades.length > 0 ? (
+                            grades.map((grade) => (
+                                <tr key={grade.grade_id}>
 
-                                <td className="p-3">
-                                    <div>{grade.course_title}</div>
-                                    <small className="text-gray-500">
-                                        {grade.course_code}
-                                    </small>
-                                </td>
+                                    <td>
+                                        <span className="grade-id">
+                                            #{grade.grade_id}
+                                        </span>
+                                    </td>
 
-                                <td className="p-3">
-                                    {grade.total_marks}
-                                </td>
+                                    <td>
+                                        <div className="grade-student">
+                                            <div className="student-avatar">
+                                                <GraduationCap size={20} />
+                                            </div>
 
-                                <td className="p-3">
-                                    {grade.marks_obtained}
-                                </td>
+                                            <div className="student-info">
+                                                <strong>
+                                                    {grade.student_email ||
+                                                        `Student #${grade.student_id}`}
+                                                </strong>
 
-                                <td className="p-3 font-semibold">
-                                    {grade.grade_letter}
-                                </td>
+                                                <small>
+                                                    Student ID: {grade.student_id}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
 
-                                <td className="p-3">
-                                    {grade.feedback || "No feedback"}
-                                </td>
+                                    <td>
+                                        <div className="grade-course">
+                                            <strong>
+                                                {grade.course_title ||
+                                                    `Course ${grade.course_id}`}
+                                            </strong>
 
-                                <td className="p-3">
-                                    <button
-                                        onClick={() => onEdit(grade)}
-                                        className="rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
-                                    >
-                                        Edit
-                                    </button>
+                                            <small>
+                                                {grade.course_code || "-"}
+                                            </small>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span className="marks-value">
+                                            {grade.total_marks}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span className="marks-value obtained">
+                                            {grade.marks_obtained}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span className="grade-letter">
+                                            {grade.grade_letter || "-"}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span className="grade-feedback">
+                                            {grade.feedback || "No feedback"}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button
+                                            type="button"
+                                            className="grade-edit-btn"
+                                            onClick={() => onEdit(grade)}
+                                            aria-label={`Edit grade ${grade.grade_id}`}
+                                        >
+                                            <Pencil size={15} />
+                                            Edit
+                                        </button>
+                                    </td>
+
+                                </tr>
+                            ))
+                        ) : (
+                            <tr>
+                                <td colSpan={8}>
+                                    <div className="grade-empty">
+                                        <GraduationCap size={35} />
+                                        <strong>No grades available</strong>
+                                        <p>
+                                            There are currently no grades
+                                            to display.
+                                        </p>
+                                    </div>
                                 </td>
                             </tr>
-                        ))
-                    ) : (
-                        <tr>
-                            <td
-                                colSpan={8}
-                                className="p-5 text-center text-gray-500"
-                            >
-                                No grades available.
-                            </td>
-                        </tr>
-                    )}
-                </tbody>
+                        )}
+                    </tbody>
 
-            </table>
+                </table>
+
+            </div>
+
         </div>
     );
 };

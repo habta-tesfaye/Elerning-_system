@@ -1,0 +1,295 @@
+
+.exam-details-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+.exam-details-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.exam-details-card {
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 5px 25px rgba(15, 23, 42, 0.04);
+}
+
+.exam-details-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.exam-details-label {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.exam-details-heading h1 {
+    margin: 12px 0 8px;
+    color: #172b4d;
+    font-size: 27px;
+}
+
+.exam-details-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.exam-details-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.exam-details-status.published {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.exam-details-status.draft {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.exam-details-status.closed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.exam-details-description,
+.exam-details-schedule,
+.exam-details-question-summary {
+    margin-top: 25px;
+}
+
+.exam-details-description h2,
+.exam-details-schedule h2,
+.exam-details-question-summary h2,
+.exam-pdf-section h2 {
+    margin-bottom: 12px;
+    color: #172b4d;
+    font-size: 17px;
+}
+
+.exam-details-description p,
+.exam-details-schedule p,
+.exam-details-question-summary p,
+.exam-pdf-section p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.exam-details-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.exam-detail-stat {
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.exam-detail-stat span,
+.exam-detail-stat strong {
+    display: block;
+}
+
+.exam-detail-stat span {
+    margin-bottom: 9px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.exam-detail-stat strong {
+    color: #173e7c;
+    font-size: 15px;
+    text-transform: capitalize;
+}
+
+.exam-details-schedule {
+    padding: 20px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+/* Original PDF section */
+.exam-pdf-section {
+    margin-top: 30px;
+    padding: 22px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #f8fbff;
+}
+
+.exam-pdf-section h2 {
+    margin-top: 0;
+}
+
+.exam-pdf-section p {
+    margin-bottom: 15px;
+}
+
+.exam-pdf-preview {
+    display: block;
+    width: 100%;
+    height: 600px;
+    margin-top: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.exam-pdf-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin-top: 15px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.exam-pdf-open:hover {
+    background: #1d4ed8;
+}
+
+.exam-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.exam-details-start,
+.exam-details-cancel,
+.exam-details-disabled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.exam-details-start {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.exam-details-start:hover {
+    background: #1d4ed8;
+}
+
+.exam-details-cancel {
+    border: 1px solid #dbe2ec;
+    background: #ffffff;
+    color: #475569;
+}
+
+.exam-details-disabled {
+    background: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.exam-details-message {
+    padding: 40px 20px;
+    color: #475569;
+    text-align: center;
+}
+
+.exam-details-error {
+    color: #b91c1c;
+}
+
+.exam-details-error a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+}
+
+@media (max-width: 800px) {
+    .exam-details-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .exam-pdf-preview {
+        height: 500px;
+    }
+}
+
+@media (max-width: 550px) {
+    .exam-details-card {
+        padding: 18px;
+    }
+
+    .exam-details-heading {
+        flex-direction: column;
+    }
+
+    .exam-details-heading h1 {
+        font-size: 22px;
+    }
+
+    .exam-details-statistics {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .exam-detail-stat {
+        padding: 13px;
+    }
+
+    .exam-pdf-section {
+        padding: 15px;
+    }
+
+    .exam-pdf-preview {
+        height: 400px;
+    }
+
+    .exam-details-actions {
+        flex-direction: column;
+    }
+
+    .exam-details-start,
+    .exam-details-cancel,
+    .exam-details-disabled {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

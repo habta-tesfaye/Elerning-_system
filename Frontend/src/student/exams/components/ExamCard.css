@@ -1,0 +1,161 @@
+
+.student-exam-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-exam-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.09);
+}
+
+.student-exam-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: #f8faff;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.student-exam-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eaf1ff;
+    font-size: 23px;
+}
+
+.student-exam-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.student-exam-status.published {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.student-exam-status.closed {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.student-exam-status.draft {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.student-exam-card-body {
+    padding: 20px;
+}
+
+.student-exam-course {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.student-exam-card-body h3 {
+    margin: 10px 0;
+    color: #172b4d;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.student-exam-description {
+    min-height: 42px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.student-exam-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    padding: 17px 0;
+    margin-top: 12px;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.student-exam-information div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.student-exam-information span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.student-exam-information strong {
+    overflow-wrap: anywhere;
+    color: #334155;
+    font-size: 12px;
+}
+
+.student-exam-pdf-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.student-exam-pdf-link:hover {
+    text-decoration: underline;
+}
+
+.student-exam-card-footer {
+    margin-top: 20px;
+}
+
+.student-exam-view-button,
+.student-exam-disabled-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2457a6;
+    color: #ffffff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.student-exam-view-button:hover {
+    background: #173e7c;
+}
+
+.student-exam-disabled-button {
+    background: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .student-exam-card-body {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,337 @@
+
+.take-exam-page,
+.exam-instructions-page {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+.take-exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.take-exam-header h1,
+.exam-instructions-card h1 {
+    margin: 12px 0 7px;
+    color: #172b4d;
+    font-size: 25px;
+}
+
+.take-exam-header p,
+.exam-instructions-card > p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.exam-back-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.exam-progress {
+    min-width: 135px;
+    padding: 13px 17px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #eff6ff;
+    text-align: center;
+}
+
+.exam-progress span,
+.exam-information-grid span {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.exam-progress strong {
+    color: #2457a6;
+    font-size: 19px;
+}
+
+.take-exam-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.take-exam-timer {
+    position: sticky;
+    top: 10px;
+    z-index: 5;
+}
+
+.take-exam-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.take-exam-submit-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.take-exam-submit-area strong {
+    color: #172b4d;
+    font-size: 14px;
+}
+
+.take-exam-submit-area p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Original PDF link */
+.student-exam-pdf-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 11px 16px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.student-exam-pdf-link:hover {
+    background: #dbeafe;
+}
+
+/* PDF information before starting */
+.pdf-exam-original {
+    margin: 22px 0;
+    padding: 20px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #f8fbff;
+}
+
+.pdf-exam-original h3 {
+    margin-top: 0;
+    color: #172b4d;
+    font-size: 16px;
+}
+
+.pdf-exam-original p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.submit-exam-button,
+.start-exam-button,
+.exam-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 21px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.submit-exam-button:hover,
+.start-exam-button:hover,
+.exam-back-button:hover {
+    background: #1d4ed8;
+}
+
+.submit-exam-button:disabled,
+.start-exam-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.exam-instructions-card,
+.exam-result-card {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+.exam-page-label {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.exam-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.exam-information-grid > div {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.exam-information-grid strong {
+    color: #172b4d;
+    font-size: 14px;
+}
+
+.exam-rules {
+    margin: 25px 0;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.exam-rules h3 {
+    margin-top: 0;
+    color: #172b4d;
+    font-size: 15px;
+}
+
+.exam-rules ul {
+    padding-left: 20px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.take-exam-error,
+.take-exam-message.error {
+    padding: 13px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.take-exam-message {
+    padding: 35px;
+    color: #475569;
+    text-align: center;
+}
+
+.take-exam-message a {
+    display: block;
+    margin-top: 15px;
+    color: #2563eb;
+}
+
+.exam-result-card {
+    text-align: center;
+}
+
+.exam-result-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 32px;
+}
+
+.exam-result-card h1 {
+    color: #172b4d;
+    font-size: 23px;
+}
+
+.exam-result-card > p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.exam-result-details {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 25px 0;
+}
+
+.exam-result-details span,
+.exam-result-details strong {
+    display: block;
+}
+
+.exam-result-details span {
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.exam-result-details strong {
+    color: #172b4d;
+    font-size: 18px;
+}
+
+.manual-grading-message {
+    margin-bottom: 22px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    color: #92400e !important;
+}
+
+@media (max-width: 650px) {
+    .take-exam-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .exam-progress {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .take-exam-submit-area {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .submit-exam-button {
+        width: 100%;
+    }
+
+    .exam-instructions-card,
+    .exam-result-card {
+        padding: 20px;
+    }
+
+    .exam-information-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -17,6 +17,8 @@ import * as Admin from "./admin";
 // Teacher Pages
 import * as Teacher from "./teacher";
 
+//student
+import * as Student from "./student";
 // Public Pages
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
@@ -362,6 +364,76 @@ function AppContent() {
     path="/teacher/grades/create"
     element={<Teacher.CreateGradePage />}
 />
+
+      {/*   teacher data           */}
+{/* Student Dashboard */}
+<Route
+    path="/student/dashboard"
+    element={<Student.StudentDashboardPage />}
+/>
+
+{/* Student Courses */}
+<Route
+    path="/student/courses"
+    element={<Student.StudentCoursesPage />}
+/>
+<Route
+    path="/student/courses/:id"
+    element={<Student.CourseDetailsPage />}
+/>
+
+{/* Student Lessons */}
+<Route
+    path="/student/lessons"
+    element={<Student.StudentLessonsPage />}
+/>
+<Route
+    path="/student/lessons/:id"
+    element={<Student.LessonDetailsPage />}
+/>
+
+{/* Student Assignments */}
+<Route
+    path="/student/assignments"
+    element={<Student.StudentAssignmentsPage />}
+/>
+<Route
+    path="/student/assignments/:id"
+    element={<Student.AssignmentDetailsPage />}
+/>
+<Route
+    path="/student/assignments/:id/submit"
+    element={<Student.SubmitAssignmentPage />}
+/>
+
+{/* Student Exams */}
+<Route path="/student/exams" element={<Student.StudentExamsPage />} />
+<Route path="/student/exams/:id" element={<Student.ExamDetailsPage />} />
+<Route path="/student/exams/:id/take" element={<Student.TakeExamPage />} />
+
+
+{/* Student Enrollment */}
+<Route path="/student/enrollment" element={<Student.EnrollmentPage />} />
+{/*}
+<Route
+    path="/student/grades"
+    element={<Student.StudentGradesPage />}
+/>
+<Route
+    path="/student/grades/:id"
+    element={<Student.GradeDetailsPage />}
+/>
+
+
+Student Certificates *
+<Route
+    path="/student/certificates"
+    element={<Student.StudentCertificatesPage />}
+/>
+<Route
+    path="/student/certificates/:id"
+    element={<Student.CertificateDetailsPage />}
+/> */}
         {/* 404 Page */}
         <Route
           path="*"

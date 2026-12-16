@@ -1,0 +1,119 @@
+
+.assignment-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(20, 40, 70, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.assignment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(20, 40, 70, 0.09);
+}
+
+.assignment-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.assignment-course {
+    color: #2457a6;
+    background: #edf4ff;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.assignment-status {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: #64748b;
+}
+
+.assignment-status.submitted {
+    color: #15803d;
+}
+
+.assignment-status.late {
+    color: #c2410c;
+}
+
+.assignment-card h3 {
+    color: #172b4d;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.assignment-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.assignment-information {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.assignment-information div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.assignment-information span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.assignment-information strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.assignment-submission-info {
+    background: #f1f8f3;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 15px;
+    color: #166534;
+    font-size: 13px;
+}
+
+.assignment-submission-info p {
+    margin: 5px 0;
+}
+
+.assignment-view-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 17px;
+    background: #2457a6;
+    color: #ffffff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.assignment-view-button:hover {
+    background: #173e7c;
+}
+
+@media (max-width: 600px) {
+    .assignment-information {
+        grid-template-columns: 1fr;
+    }
+}

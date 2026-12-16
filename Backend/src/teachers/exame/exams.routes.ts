@@ -1,23 +1,41 @@
 
 import { Router } from "express";
+
 import questionRoutes from "../questions/questions.routes.js";
+import questionUpload from "../questions/questions.upload.js";
+
 import {
     createTeacherExam,
     listTeacherExams,
     getTeacherExam,
     updateTeacherExam,
     changeTeacherExamStatus,
-    deleteTeacherExam
+    deleteTeacherExam,
+    uploadTeacherExamPdf
 } from "./exams.controller.js";
 
 import { authMiddleware } from "../../middleware/auth.middleware.js";
 import { allowRoles } from "../../middleware/role.middleware.js";
 import { maintenanceMiddleware } from "../../middleware/maintenance.middleware.js";
+
 const router = Router();
-// queaion
+
+// Existing question management routes
 router.use("/questions", questionRoutes);
-// Only authenticated teachers can access these routes
-router.use(authMiddleware, allowRoles("teacher"), maintenanceMiddleware);
+
+// Protect teacher exam routes
+router.use(
+    authMiddleware,
+    allowRoles("teacher"),
+    maintenanceMiddleware
+);
+
+// Upload original PDF for an exam
+router.post(
+    "/:id/pdf",
+    questionUpload.single("attachment"),
+    uploadTeacherExamPdf
+);
 
 // Create exam
 router.post("/", createTeacherExam);
@@ -31,7 +49,7 @@ router.get("/:id", getTeacherExam);
 // Update exam
 router.put("/:id", updateTeacherExam);
 
-// Update exam status
+// Change exam status
 router.patch("/:id/status", changeTeacherExamStatus);
 
 // Delete exam

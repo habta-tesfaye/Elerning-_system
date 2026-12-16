@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import "./ExamForm.css";
 
 import {
@@ -9,16 +10,14 @@ import {
 
 import type {
     ExamInput,
-    TeacherExam
+    TeacherExam,
+    ExamType
 } from "../services/exams.service";
 
-import {
-    getTeacherCourses
-} from "../../lessons/services/lessons.service";
+import { getTeacherCourses } from "../../lessons/services/lessons.service";
+import type { TeacherCourse } from "../../lessons/services/lessons.service";
 
-import type {
-    TeacherCourse
-} from "../../lessons/services/lessons.service";
+import QuestionManager from "../../questions/components/QuestionManager";
 
 interface ExamFormProps {
     initialData?: TeacherExam;
@@ -35,74 +34,101 @@ const ExamForm = ({
     const [courseId, setCourseId] = useState("");
     const [examTitle, setExamTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [examType, setExamType] = useState<ExamType>("online");
     const [totalMarks, setTotalMarks] = useState("100");
     const [durationMinutes, setDurationMinutes] = useState("60");
     const [startTime, setStartTime] = useState("");
     const [endTime, setEndTime] = useState("");
 
     const [loading, setLoading] = useState(false);
+    const [coursesLoading, setCoursesLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Load teacher courses
+    // Holds the newly created online exam.
+    // When this is set, the question manager is displayed.
+    const [createdExam, setCreatedExam] = useState<TeacherExam | null>(null);
+
+    // Load courses belonging to the logged-in teacher.
     useEffect(() => {
+        let active = true;
+
         const loadCourses = async () => {
             try {
+                setCoursesLoading(true);
                 const data = await getTeacherCourses();
-                setCourses(data);
+
+                if (active) {
+                    setCourses(data);
+                }
             } catch (err) {
-                console.error("Failed to load courses:", err);
-                setError("Failed to load your courses.");
+                console.error("Failed to load teacher courses:", err);
+
+                if (active) {
+                    setError("Unable to load your courses. Please try again.");
+                }
+            } finally {
+                if (active) {
+                    setCoursesLoading(false);
+                }
             }
         };
 
-        loadCourses();
+        void loadCourses();
+
+        return () => {
+            active = false;
+        };
     }, []);
 
-    // Load existing exam when editing
+    // Load existing exam details when editing.
     useEffect(() => {
-        if (initialData) {
-            setCourseId(String(initialData.course_id));
-            setExamTitle(initialData.exam_title);
-            setDescription(initialData.description || "");
-            setTotalMarks(String(initialData.total_marks));
-            setDurationMinutes(String(initialData.duration_minutes));
+        if (!initialData) return;
 
-            setStartTime(
-                initialData.start_time
-                    ? initialData.start_time.slice(0, 16)
-                    : ""
-            );
+        setCourseId(String(initialData.course_id));
+        setExamTitle(initialData.exam_title);
+        setDescription(initialData.description ?? "");
+        setExamType(initialData.exam_type ?? "online");
+        setTotalMarks(String(initialData.total_marks));
+        setDurationMinutes(String(initialData.duration_minutes));
 
-            setEndTime(
-                initialData.end_time
-                    ? initialData.end_time.slice(0, 16)
-                    : ""
-            );
-        }
+        setStartTime(
+            initialData.start_time
+                ? initialData.start_time.slice(0, 16)
+                : ""
+        );
+
+        setEndTime(
+            initialData.end_time
+                ? initialData.end_time.slice(0, 16)
+                : ""
+        );
     }, [initialData]);
 
-    // Submit exam form
-    const handleSubmit = async (
-        event: React.FormEvent<HTMLFormElement>
-    ) => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        setError("");
 
+        const selectedCourse = Number(courseId);
         const marks = Number(totalMarks);
         const duration = Number(durationMinutes);
-        const selectedCourse = Number(courseId);
 
-        if (!selectedCourse || !examTitle.trim()) {
-            setError("Please select a course and enter an exam title.");
+        if (!selectedCourse || !Number.isInteger(selectedCourse)) {
+            setError("Please select a valid course.");
             return;
         }
 
-        if (
-            !Number.isFinite(marks) ||
-            !Number.isFinite(duration) ||
-            marks <= 0 ||
-            duration <= 0
-        ) {
-            setError("Marks and duration must be greater than zero.");
+        if (examTitle.trim().length < 3) {
+            setError("Exam title must contain at least 3 characters.");
+            return;
+        }
+
+        if (!Number.isFinite(marks) || marks <= 0) {
+            setError("Total marks must be greater than zero.");
+            return;
+        }
+
+        if (!Number.isFinite(duration) || duration <= 0) {
+            setError("Exam duration must be greater than zero.");
             return;
         }
 
@@ -115,6 +141,7 @@ const ExamForm = ({
             course_id: selectedCourse,
             exam_title: examTitle.trim(),
             description: description.trim(),
+            exam_type: examType,
             total_marks: marks,
             duration_minutes: duration,
             start_time: startTime || null,
@@ -123,154 +150,422 @@ const ExamForm = ({
 
         try {
             setLoading(true);
-            setError("");
 
             if (initialData) {
-                await updateTeacherExam(
-                    initialData.exam_id,
-                    examData
-                );
+                // Preserve existing exam editing.
+                await updateTeacherExam(initialData.exam_id, examData);
+                onSuccess();
             } else {
-                await createTeacherExam(examData);
-            }
+                // Create the exam first.
+                const newExam = await createTeacherExam(examData);
 
-            onSuccess();
-        } catch (err) {
+                if (newExam.exam_type === "online") {
+                    // Open the question manager immediately.
+                    setCreatedExam(newExam);
+                } else {
+                    // PDF exams continue to the existing details page.
+                    onSuccess();
+                }
+            }
+        } catch (err: unknown) {
             console.error("Failed to save exam:", err);
-            setError("Failed to save exam. Please try again.");
+
+            const message =
+                typeof err === "object" &&
+                err !== null &&
+                "response" in err
+                    ? (err as {
+                        response?: {
+                            data?: { message?: string };
+                        };
+                    }).response?.data?.message
+                    : undefined;
+
+            setError(
+                message ||
+                "Failed to save exam. Please check your information and try again."
+            );
         } finally {
             setLoading(false);
         }
     };
 
-    return (
-        <form className="exam-form" onSubmit={handleSubmit}>
-            <h2>
-                {initialData ? "Edit Exam" : "Create New Exam"}
-            </h2>
+    // After creating an online exam, show its question manager.
+    if (createdExam) {
+        return (
+            <div className="exam-form-wrapper">
+                <div className="exam-question-setup">
+                    <div className="exam-question-setup-header">
+                        <span className="exam-form-eyebrow">
+                            ONLINE EXAM SETUP
+                        </span>
 
-            {error && (
-                <div className="exam-form-error">
-                    {error}
+                        <h2>Exam Created Successfully</h2>
+
+                        <p>
+                            Your exam has been created. Now add the questions
+                            that students will answer.
+                        </p>
+                    </div>
+
+                    <div className="exam-created-summary">
+                        <div>
+                            <span>Exam Title</span>
+                            <strong>{createdExam.exam_title}</strong>
+                        </div>
+
+                        <div>
+                            <span>Total Marks</span>
+                            <strong>{createdExam.total_marks}</strong>
+                        </div>
+
+                        <div>
+                            <span>Duration</span>
+                            <strong>
+                                {createdExam.duration_minutes} minutes
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Exam Format</span>
+                            <strong>Online Exam</strong>
+                        </div>
+                    </div>
+
+                    <div className="exam-question-instructions">
+                        <strong>Next step: Add exam questions</strong>
+                        <p>
+                            Choose a question type, enter the question,
+                            set its marks, and save it. You can add as
+                            many questions as you need.
+                        </p>
+                    </div>
+
+                    <QuestionManager examId={createdExam.exam_id} />
+
+                    <div className="exam-question-finish">
+                        <button
+                            type="button"
+                            className="exam-cancel-button"
+                            onClick={onCancel}
+                        >
+                            Leave Setup
+                        </button>
+
+                        <button
+                            type="button"
+                            className="exam-submit-button"
+                            onClick={onSuccess}
+                        >
+                            Finish and Continue
+                        </button>
+                    </div>
                 </div>
-            )}
-
-            <div className="form-group">
-                <label htmlFor="course_id">Select Course</label>
-
-                <select
-                    id="course_id"
-                    value={courseId}
-                    onChange={(event) => setCourseId(event.target.value)}
-                    required
-                >
-                    <option value="">Choose a course</option>
-{courses.map((course) => (
-    <option
-        key={course.course_id}
-        value={course.course_id}
-    >
-        {course.course_code} - {course.course_title}
-    </option>
-))}
-                </select>
             </div>
+        );
+    }
 
-            <div className="form-group">
-                <label htmlFor="exam_title">Exam Title</label>
+    return (
+        <div className="exam-form-wrapper">
+            <form className="exam-form" onSubmit={handleSubmit}>
+                <div className="exam-form-header">
+                    <div>
+                        <span className="exam-form-eyebrow">
+                            EXAM MANAGEMENT
+                        </span>
 
-                <input
-                    id="exam_title"
-                    type="text"
-                    value={examTitle}
-                    onChange={(event) => setExamTitle(event.target.value)}
-                    placeholder="Enter exam title"
-                    required
-                />
-            </div>
+                        <h2>
+                            {initialData ? "Update Exam" : "Create New Exam"}
+                        </h2>
 
-            <div className="form-group">
-                <label htmlFor="description">Description</label>
+                        <p>
+                            Set up your exam details and choose how students
+                            will complete it.
+                        </p>
+                    </div>
 
-                <textarea
-                    id="description"
-                    value={description}
-                    onChange={(event) => setDescription(event.target.value)}
-                    placeholder="Enter exam description"
-                    rows={4}
-                />
-            </div>
+                    <div className="exam-form-header-icon" aria-hidden="true">
+                        <span>✎</span>
+                    </div>
+                </div>
 
-            <div className="form-group">
-                <label htmlFor="total_marks">Total Marks</label>
+                {error && (
+                    <div className="exam-form-error" role="alert">
+                        <span aria-hidden="true">!</span>
+                        {error}
+                    </div>
+                )}
 
-                <input
-                    id="total_marks"
-                    type="number"
-                    min="1"
-                    value={totalMarks}
-                    onChange={(event) => setTotalMarks(event.target.value)}
-                    required
-                />
-            </div>
+                <div className="exam-form-section">
+                    <h3>Basic Information</h3>
+                    <p>Choose the course and provide the exam details.</p>
 
-            <div className="form-group">
-                <label htmlFor="duration_minutes">
-                    Duration (Minutes)
-                </label>
+                    <div className="exam-form-grid">
+                        <div className="form-group form-group-full">
+                            <label htmlFor="course_id">Course</label>
 
-                <input
-                    id="duration_minutes"
-                    type="number"
-                    min="1"
-                    value={durationMinutes}
-                    onChange={(event) =>
-                        setDurationMinutes(event.target.value)
-                    }
-                    required
-                />
-            </div>
+                            <select
+                                id="course_id"
+                                value={courseId}
+                                onChange={(event) => setCourseId(event.target.value)}
+                                required
+                                disabled={coursesLoading || loading}
+                            >
+                                <option value="">
+                                    {coursesLoading
+                                        ? "Loading courses..."
+                                        : "Select a course"}
+                                </option>
 
-            <div className="form-group">
-                <label htmlFor="start_time">Start Time</label>
+                                {courses.map((course) => (
+                                    <option
+                                        key={course.course_id}
+                                        value={course.course_id}
+                                    >
+                                        {course.course_code} - {course.course_title}
+                                    </option>
+                                ))}
+                            </select>
 
-                <input
-                    id="start_time"
-                    type="datetime-local"
-                    value={startTime}
-                    onChange={(event) => setStartTime(event.target.value)}
-                />
-            </div>
+                            {!coursesLoading && courses.length === 0 && (
+                                <small className="exam-form-hint">
+                                    You have no courses yet. Create a course
+                                    before creating an exam.
+                                </small>
+                            )}
+                        </div>
 
-            <div className="form-group">
-                <label htmlFor="end_time">End Time</label>
+                        <div className="form-group form-group-full">
+                            <label htmlFor="exam_title">Exam Title</label>
 
-                <input
-                    id="end_time"
-                    type="datetime-local"
-                    value={endTime}
-                    onChange={(event) => setEndTime(event.target.value)}
-                />
-            </div>
+                            <input
+                                id="exam_title"
+                                type="text"
+                                value={examTitle}
+                                onChange={(event) => setExamTitle(event.target.value)}
+                                placeholder="e.g. Programming Fundamentals Final Exam"
+                                minLength={3}
+                                maxLength={200}
+                                required
+                                disabled={loading}
+                            />
+                        </div>
 
-            <div className="exam-form-actions">
-                <button type="submit" disabled={loading}>
-                    {loading
-                        ? "Saving..."
-                        : initialData
-                            ? "Update Exam"
-                            : "Create Exam"}
-                </button>
+                        <div className="form-group form-group-full">
+                            <label htmlFor="description">
+                                Description <span>(Optional)</span>
+                            </label>
 
-                <button
-                    type="button"
-                    onClick={onCancel}
-                    disabled={loading}
-                >
-                    Cancel
-                </button>
-            </div>
-        </form>
+                            <textarea
+                                id="description"
+                                value={description}
+                                onChange={(event) => setDescription(event.target.value)}
+                                placeholder="Explain the exam instructions, topics, or requirements..."
+                                rows={4}
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="exam-form-divider" />
+
+                <div className="exam-form-section">
+                    <h3>Exam Format</h3>
+                    <p>Choose how students will take this examination.</p>
+
+                    <div className="exam-type-options">
+                        <label
+                            className={`exam-type-option ${
+                                examType === "online" ? "selected" : ""
+                            }`}
+                        >
+                            <input
+                                type="radio"
+                                name="exam_type"
+                                value="online"
+                                checked={examType === "online"}
+                                onChange={() => setExamType("online")}
+                                disabled={loading}
+                            />
+
+                            <span className="exam-type-icon" aria-hidden="true">
+                                ◫
+                            </span>
+
+                            <span className="exam-type-content">
+                                <strong>Online Exam</strong>
+                                <small>
+                                    Students answer questions on the website.
+                                </small>
+                            </span>
+
+                            <span className="exam-type-check" aria-hidden="true">
+                                ✓
+                            </span>
+                        </label>
+
+                        <label
+                            className={`exam-type-option ${
+                                examType === "pdf" ? "selected" : ""
+                            }`}
+                        >
+                            <input
+                                type="radio"
+                                name="exam_type"
+                                value="pdf"
+                                checked={examType === "pdf"}
+                                onChange={() => setExamType("pdf")}
+                                disabled={loading}
+                            />
+
+                            <span className="exam-type-icon" aria-hidden="true">
+                                ▤
+                            </span>
+
+                            <span className="exam-type-content">
+                                <strong>PDF Exam</strong>
+                                <small>
+                                    Students open and read an uploaded PDF exam.
+                                </small>
+                            </span>
+
+                            <span className="exam-type-check" aria-hidden="true">
+                                ✓
+                            </span>
+                        </label>
+                    </div>
+
+                    {examType === "pdf" && (
+                        <div className="exam-form-info">
+                            <strong>PDF upload comes next</strong>
+                            <p>
+                                After creating this exam, open its details page
+                                to upload the PDF document.
+                            </p>
+                        </div>
+                    )}
+
+                    {examType === "online" && (
+                        <div className="exam-form-info">
+                            <strong>Question management comes next</strong>
+                            <p>
+                                After creating this exam, you will immediately
+                                be able to add multiple-choice, true/false,
+                                short-answer, and essay questions.
+                            </p>
+                        </div>
+                    )}
+                </div>
+
+                <div className="exam-form-divider" />
+
+                <div className="exam-form-section">
+                    <h3>Marks and Duration</h3>
+                    <p>Set the maximum score and the time allowed.</p>
+
+                    <div className="exam-form-grid">
+                        <div className="form-group">
+                            <label htmlFor="total_marks">Total Marks</label>
+
+                            <input
+                                id="total_marks"
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={totalMarks}
+                                onChange={(event) => setTotalMarks(event.target.value)}
+                                required
+                                disabled={loading}
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="duration_minutes">
+                                Duration (Minutes)
+                            </label>
+
+                            <input
+                                id="duration_minutes"
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={durationMinutes}
+                                onChange={(event) =>
+                                    setDurationMinutes(event.target.value)
+                                }
+                                required
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="exam-form-divider" />
+
+                <div className="exam-form-section">
+                    <h3>Exam Availability</h3>
+                    <p>
+                        Schedule when students can access the exam. Leave
+                        these fields empty if no schedule is required.
+                    </p>
+
+                    <div className="exam-form-grid">
+                        <div className="form-group">
+                            <label htmlFor="start_time">Start Date and Time</label>
+
+                            <input
+                                id="start_time"
+                                type="datetime-local"
+                                value={startTime}
+                                onChange={(event) => setStartTime(event.target.value)}
+                                disabled={loading}
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="end_time">End Date and Time</label>
+
+                            <input
+                                id="end_time"
+                                type="datetime-local"
+                                value={endTime}
+                                onChange={(event) => setEndTime(event.target.value)}
+                                min={startTime || undefined}
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="exam-form-actions">
+                    <button
+                        type="button"
+                        className="exam-cancel-button"
+                        onClick={onCancel}
+                        disabled={loading}
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        className="exam-submit-button"
+                        disabled={
+                            loading ||
+                            coursesLoading ||
+                            courses.length === 0
+                        }
+                    >
+                        {loading
+                            ? "Saving exam..."
+                            : initialData
+                                ? "Save Changes"
+                                : "Create Exam"}
+                    </button>
+                </div>
+            </form>
+        </div>
     );
 };
 

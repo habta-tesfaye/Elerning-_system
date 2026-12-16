@@ -2,6 +2,9 @@
 import pool from "../../config/database.js";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
+// Supported exam types
+export type ExamType = "online" | "pdf";
+
 // Exam database structure
 interface ExamRow extends RowDataPacket {
     exam_id: number;
@@ -9,6 +12,8 @@ interface ExamRow extends RowDataPacket {
     teacher_id: number;
     exam_title: string;
     description: string | null;
+    exam_type: ExamType;
+    exam_file_url: string | null;
     total_marks: number;
     duration_minutes: number;
     start_time: Date | null;
@@ -22,6 +27,7 @@ interface ExamInput {
     course_id: number;
     exam_title: string;
     description?: string;
+    exam_type?: ExamType;
     total_marks?: number;
     duration_minutes: number;
     start_time?: string | null;
@@ -76,6 +82,12 @@ export async function createExam(
         throw new Error("Total marks must be greater than zero");
     }
 
+    const examType = data.exam_type ?? "online";
+
+    if (!["online", "pdf"].includes(examType)) {
+        throw new Error("Invalid exam type");
+    }
+
     const [result] = await pool.execute<ResultSetHeader>(
         `INSERT INTO exams
         (
@@ -83,18 +95,20 @@ export async function createExam(
             teacher_id,
             exam_title,
             description,
+            exam_type,
             total_marks,
             duration_minutes,
             start_time,
             end_time,
             status
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft')`,
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft')`,
         [
             data.course_id,
             teacherId,
             data.exam_title.trim(),
             data.description ?? null,
+            examType,
             totalMarks,
             data.duration_minutes,
             data.start_time ?? null,
@@ -114,6 +128,8 @@ export async function getAllExams(teacherId: number) {
             teacher_id,
             exam_title,
             description,
+            exam_type,
+            exam_file_url,
             total_marks,
             duration_minutes,
             start_time,
@@ -185,12 +201,19 @@ export async function updateExam(
         throw new Error("Total marks must be greater than zero");
     }
 
+    const examType = data.exam_type ?? "online";
+
+    if (!["online", "pdf"].includes(examType)) {
+        throw new Error("Invalid exam type");
+    }
+
     await pool.execute<ResultSetHeader>(
         `UPDATE exams
          SET
             course_id = ?,
             exam_title = ?,
             description = ?,
+            exam_type = ?,
             total_marks = ?,
             duration_minutes = ?,
             start_time = ?,
@@ -200,6 +223,7 @@ export async function updateExam(
             data.course_id,
             data.exam_title.trim(),
             data.description ?? null,
+            examType,
             totalMarks,
             data.duration_minutes,
             data.start_time ?? null,
@@ -207,6 +231,30 @@ export async function updateExam(
             examId,
             teacherId
         ]
+    );
+
+    return getExamById(teacherId, examId);
+}
+
+// Save uploaded PDF to an exam
+export async function saveExamPdf(
+    teacherId: number,
+    examId: number,
+    fileUrl: string
+) {
+    if (!fileUrl.trim()) {
+        throw new Error("PDF file URL is required");
+    }
+
+    await getExamById(teacherId, examId);
+
+    await pool.execute<ResultSetHeader>(
+        `UPDATE exams
+         SET
+            exam_type = 'pdf',
+            exam_file_url = ?
+         WHERE exam_id = ? AND teacher_id = ?`,
+        [fileUrl, examId, teacherId]
     );
 
     return getExamById(teacherId, examId);

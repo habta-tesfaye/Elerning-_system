@@ -1,78 +1,211 @@
-
+ 
 .grade-table-container {
     width: 100%;
-    overflow-x: auto;
     background: #ffffff;
-    border-radius: 10px;
-    padding: 15px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+.grade-table-scroll {
+    width: 100%;
+    overflow-x: auto;
 }
 
 .grade-table {
     width: 100%;
+    min-width: 1050px;
     border-collapse: collapse;
     text-align: left;
-    min-width: 900px;
 }
 
 .grade-table thead {
-    background-color: #1e40af;
-    color: #ffffff;
-}
-
-.grade-table th,
-.grade-table td {
-    padding: 14px 16px;
-    border-bottom: 1px solid #e5e7eb;
+    background: #f1f5f9;
 }
 
 .grade-table th {
-    font-weight: 600;
+    padding: 17px 16px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.grade-table td {
+    padding: 16px;
+    color: #475569;
+    font-size: 14px;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+}
+
+.grade-table tbody tr {
+    transition: background 0.2s ease;
 }
 
 .grade-table tbody tr:hover {
-    background-color: #f3f6fb;
+    background: #f8fafc;
 }
 
-.grade-table tbody td {
-    color: #374151;
-    font-size: 14px;
+.grade-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.grade-table small {
-    display: block;
-    color: #6b7280;
-    margin-top: 4px;
+/* Grade ID */
+
+.grade-id {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 6px;
+    font-weight: 700;
 }
+
+/* Student information */
+
+.grade-student {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.student-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    background: #e0e7ff;
+    color: #4338ca;
+    border-radius: 50%;
+}
+
+.student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.student-info strong {
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.student-info small,
+.grade-course small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Course */
+
+.grade-course {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 120px;
+}
+
+.grade-course strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+/* Marks */
+
+.marks-value {
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.marks-value.obtained {
+    color: #15803d;
+}
+
+/* Grade letter */
+
+.grade-letter {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 38px;
+    padding: 7px 10px;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+/* Feedback */
+
+.grade-feedback {
+    display: inline-block;
+    min-width: 120px;
+    max-width: 220px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+/* Edit button */
 
 .grade-edit-btn {
-    background-color: #2563eb;
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    background: #2563eb;
+    color: #ffffff;
     border: none;
-    padding: 8px 16px;
-    border-radius: 5px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: 500;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .grade-edit-btn:hover {
-    background-color: #1d4ed8;
+    background: #1d4ed8;
+    transform: translateY(-1px);
 }
 
+/* Empty state */
+
 .grade-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 45px 20px;
+    color: #94a3b8;
     text-align: center;
-    padding: 25px;
-    color: #6b7280;
 }
+
+.grade-empty strong {
+    color: #334155;
+    font-size: 16px;
+}
+
+.grade-empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Responsive design */
 
 @media (max-width: 768px) {
     .grade-table-container {
-        padding: 8px;
+        border-radius: 9px;
     }
 
     .grade-table th,
     .grade-table td {
-        padding: 10px;
+        padding: 12px;
     }
 }

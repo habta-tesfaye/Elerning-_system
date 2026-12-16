@@ -10,6 +10,7 @@ export const getStudentLessons = async (studentId: number) => {
             l.course_id,
             l.lesson_title,
             l.lesson_description,
+            l.content,
             l.lesson_order,
             l.video_url,
             l.file_url,
@@ -42,6 +43,7 @@ export const getStudentLessonsByCourse = async (
             l.course_id,
             l.lesson_title,
             l.lesson_description,
+            l.content,
             l.lesson_order,
             l.video_url,
             l.file_url,
@@ -103,7 +105,6 @@ export const completeStudentLesson = async (
     studentId: number,
     lessonId: number
 ) => {
-    // 1. Check that the student is enrolled in the lesson's course.
     const [lessonRows] = await pool.query<RowDataPacket[]>(
         `SELECT l.lesson_id, l.course_id
          FROM lessons l
@@ -122,7 +123,6 @@ export const completeStudentLesson = async (
         );
     }
 
-    // 2. Save completion without creating duplicates.
     await pool.query(
         `INSERT INTO lesson_progress (student_id, lesson_id)
          VALUES (?, ?)
@@ -165,7 +165,7 @@ export const getStudentCompletedLessons = async (
     return rows;
 };
 
-
+// Get course completion progress.
 export const getStudentCourseProgress = async (
     studentId: number,
     courseId: number

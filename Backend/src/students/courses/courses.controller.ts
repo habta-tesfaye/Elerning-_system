@@ -1,8 +1,10 @@
+
 import type { Request, Response } from "express";
 
 import {
     getStudentCourses,
-    getStudentCourseById
+    getStudentCourseById,
+    getAvailableCourses
 } from "./courses.service.js";
 
 // GET all courses belonging to the logged-in student.
@@ -29,6 +31,34 @@ export const getStudentCoursesData = async (
             message: error instanceof Error
                 ? error.message
                 : "Failed to load student courses"
+        });
+    }
+};
+
+// GET all published courses available for enrollment.
+export const getAvailableCoursesData = async (
+    req: Request,
+    res: Response
+) => {
+    try {
+        const studentId = req.user!.userId;
+
+        const courses = await getAvailableCourses(studentId);
+
+        return res.status(200).json({
+            success: true,
+            message: "Available courses loaded successfully",
+            totalCourses: courses.length,
+            data: courses
+        });
+    } catch (error) {
+        console.error("Get available courses error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: error instanceof Error
+                ? error.message
+                : "Failed to load available courses"
         });
     }
 };

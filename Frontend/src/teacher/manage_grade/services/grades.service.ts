@@ -27,21 +27,32 @@ export interface GradeInput {
 interface ApiResponse<T> {
     success: boolean;
     message: string;
+    total?: number;
     data: T;
 }
 
-// Get students and their grades for a course
 export const getCourseStudentsGrades = async (
     courseId: number
 ): Promise<GradeStudentsResponse> => {
-    const response = await api.get<ApiResponse<GradeStudentsResponse>>(
-        `/teacher/grades/course/${courseId}/students`
-    );
+    const response = await api.get<
+        ApiResponse<GradeStudent[] | GradeStudentsResponse>
+    >(`/teacher/grades/course/${courseId}/students`);
 
-    return response.data.data;
+    const data = response.data.data;
+
+    if (Array.isArray(data)) {
+        return {
+            course_id: courseId,
+            students: data
+        };
+    }
+
+    return {
+        course_id: data.course_id ?? courseId,
+        students: data.students ?? []
+    };
 };
 
-// Create or update a student grade
 export const saveStudentGrade = async (
     gradeData: GradeInput
 ) => {

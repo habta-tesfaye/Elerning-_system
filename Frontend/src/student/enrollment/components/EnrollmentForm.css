@@ -1,0 +1,70 @@
+
+.enrollment-form-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 550px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.enrollment-form-card h2 {
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.enrollment-form-card p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.enrollment-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.enrollment-form-card label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.enrollment-form-card input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.enrollment-form-card input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.enrollment-form-card button {
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.enrollment-form-card button:hover {
+    background: #1d4ed8;
+}
+
+.enrollment-form-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.enrollment-success {
+    margin-top: 15px;
+    color: #15803d !important;
+}
+
+.enrollment-error {
+    margin-top: 15px;
+    color: #dc2626 !important;
+}

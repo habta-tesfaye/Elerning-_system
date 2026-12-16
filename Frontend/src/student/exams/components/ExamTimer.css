@@ -1,0 +1,86 @@
+
+.exam-timer-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 20px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #eff6ff;
+    transition: background 0.2s ease;
+}
+
+.exam-timer-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #dbeafe;
+    color: #2457a6;
+    font-size: 27px;
+}
+
+.exam-timer-information {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.exam-timer-information span {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.exam-timer-information strong {
+    color: #173e7c;
+    font-size: 25px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.exam-timer-information small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.exam-timer-card.warning {
+    border-color: #fcd34d;
+    background: #fffbeb;
+}
+
+.exam-timer-card.warning .exam-timer-icon {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.exam-timer-card.warning strong {
+    color: #b45309;
+}
+
+.exam-timer-card.critical {
+    border-color: #fca5a5;
+    background: #fef2f2;
+}
+
+.exam-timer-card.critical .exam-timer-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.exam-timer-card.critical strong {
+    color: #dc2626;
+}
+
+@media (max-width: 480px) {
+    .exam-timer-card {
+        padding: 13px;
+    }
+
+    .exam-timer-information strong {
+        font-size: 22px;
+    }
+}

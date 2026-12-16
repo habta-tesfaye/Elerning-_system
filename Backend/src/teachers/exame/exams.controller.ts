@@ -7,7 +7,8 @@ import {
     getExamById,
     updateExam,
     updateExamStatus,
-    deleteExam
+    deleteExam,
+    saveExamPdf
 } from "./exams.service.js";
 
 // Get logged-in teacher ID
@@ -54,6 +55,7 @@ export async function createTeacherExam(
             course_id,
             exam_title,
             description,
+            exam_type,
             total_marks,
             duration_minutes,
             start_time,
@@ -96,6 +98,9 @@ export async function createTeacherExam(
             course_id: Number(course_id),
             exam_title,
             description,
+            ...(exam_type !== undefined
+                ? { exam_type }
+                : {}),
             ...(total_marks !== undefined
                 ? { total_marks: Number(total_marks) }
                 : {}),
@@ -232,6 +237,7 @@ export async function updateTeacherExam(
             course_id,
             exam_title,
             description,
+            exam_type,
             total_marks,
             duration_minutes,
             start_time,
@@ -277,6 +283,9 @@ export async function updateTeacherExam(
                 course_id: Number(course_id),
                 exam_title,
                 description,
+                ...(exam_type !== undefined
+                    ? { exam_type }
+                    : {}),
                 ...(total_marks !== undefined
                     ? { total_marks: Number(total_marks) }
                     : {}),
@@ -297,6 +306,77 @@ export async function updateTeacherExam(
             error instanceof Error
                 ? error.message
                 : "Failed to update exam";
+
+        return res.status(400).json({
+            success: false,
+            message
+        });
+    }
+}
+
+// Upload original PDF exam
+export async function uploadTeacherExamPdf(
+    req: Request,
+    res: Response
+) {
+    try {
+        const teacherId = getTeacherId(req);
+        const examId = getExamId(req);
+
+        if (!teacherId) {
+            return res.status(401).json({
+                success: false,
+                message: "Teacher authentication required"
+            });
+        }
+
+        if (!examId) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid exam ID"
+            });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({
+                success: false,
+                message: "Please upload a PDF file"
+            });
+        }
+
+        if (req.file.mimetype !== "application/pdf") {
+            return res.status(400).json({
+                success: false,
+                message: "Only PDF files are allowed"
+            });
+        }
+
+        const fileUrl =
+            `/uploads/questions/${req.file.filename}`;
+
+        const exam = await saveExamPdf(
+            teacherId,
+            examId,
+            fileUrl
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Exam PDF uploaded successfully",
+            data: {
+                exam_id: exam.exam_id,
+                exam_type: exam.exam_type,
+                exam_file_url: exam.exam_file_url,
+                original_name: req.file.originalname,
+                size: req.file.size
+            }
+        });
+
+    } catch (error) {
+        const message =
+            error instanceof Error
+                ? error.message
+                : "Failed to upload exam PDF";
 
         return res.status(400).json({
             success: false,
