@@ -7,9 +7,23 @@ interface GradeInput {
     course_id: number;
     total_marks: number;
     marks_obtained: number;
-    grade_letter?: string | null;
     feedback?: string | null;
 }
+
+// Automatically calculate letter grade from percentage
+const calculateGradeLetter = (
+    totalMarks: number,
+    obtainedMarks: number
+): string => {
+    const percentage = (obtainedMarks / totalMarks) * 100;
+
+    if (percentage >= 90) return "A";
+    if (percentage >= 80) return "B";
+    if (percentage >= 70) return "C";
+    if (percentage >= 60) return "D";
+
+    return "F";
+};
 
 export const getTeacherGrades = async (teacherId: number) => {
     const [rows] = await pool.query<RowDataPacket[]>(
@@ -102,7 +116,6 @@ export const saveStudentGrade = async (
         course_id,
         total_marks,
         marks_obtained,
-        grade_letter,
         feedback
     } = input;
 
@@ -120,6 +133,7 @@ export const saveStudentGrade = async (
         throw new Error("Please provide valid grade information");
     }
 
+    // Check that the teacher owns this course
     const [courses] = await pool.query<RowDataPacket[]>(
         `SELECT course_id
          FROM courses
@@ -131,6 +145,7 @@ export const saveStudentGrade = async (
         throw new Error("Course not found or you do not own this course");
     }
 
+    // Check that the student is enrolled
     const [enrollments] = await pool.query<RowDataPacket[]>(
         `SELECT enrollment_id
          FROM enrollments
@@ -144,6 +159,13 @@ export const saveStudentGrade = async (
         throw new Error("Student is not enrolled in this course");
     }
 
+    // Calculate letter grade automatically
+    const gradeLetter = calculateGradeLetter(
+        total_marks,
+        marks_obtained
+    );
+
+    // Save or update the student's grade
     const [result] = await pool.query<ResultSetHeader>(
         `INSERT INTO grades
             (student_id, course_id, teacher_id, total_marks,
@@ -162,13 +184,14 @@ export const saveStudentGrade = async (
             teacherId,
             total_marks,
             marks_obtained,
-            grade_letter ?? null,
+            gradeLetter,
             feedback ?? null
         ]
     );
 
     return {
         grade_id: result.insertId || null,
+        grade_letter: gradeLetter,
         message: "Student grade saved successfully"
     };
 };

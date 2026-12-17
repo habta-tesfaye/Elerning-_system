@@ -13,7 +13,7 @@ export interface Grade {
     course_code: string;
     total_marks: number;
     marks_obtained: number;
-    grade_letter: string;
+    grade_letter: string | null;
     feedback: string | null;
 }
 
@@ -26,13 +26,27 @@ const GradeTable: FC<GradeTableProps> = ({
     grades,
     onEdit
 }) => {
+    const getGradeColor = (letter: string | null) => {
+        switch (letter) {
+            case "A":
+                return "grade-a";
+            case "B":
+                return "grade-b";
+            case "C":
+                return "grade-c";
+            case "D":
+                return "grade-d";
+            case "F":
+                return "grade-f";
+            default:
+                return "grade-unassigned";
+        }
+    };
+
     return (
         <div className="grade-table-container">
-
             <div className="grade-table-scroll">
-
                 <table className="grade-table">
-
                     <thead>
                         <tr>
                             <th>Grade ID</th>
@@ -40,7 +54,8 @@ const GradeTable: FC<GradeTableProps> = ({
                             <th>Course</th>
                             <th>Total Marks</th>
                             <th>Obtained Marks</th>
-                            <th>Grade</th>
+                            <th>Percentage</th>
+                            <th>Automatic Grade</th>
                             <th>Feedback</th>
                             <th>Action</th>
                         </tr>
@@ -48,88 +63,106 @@ const GradeTable: FC<GradeTableProps> = ({
 
                     <tbody>
                         {grades.length > 0 ? (
-                            grades.map((grade) => (
-                                <tr key={grade.grade_id}>
+                            grades.map((grade) => {
+                                const total = Number(grade.total_marks);
+                                const obtained = Number(grade.marks_obtained);
 
-                                    <td>
-                                        <span className="grade-id">
-                                            #{grade.grade_id}
-                                        </span>
-                                    </td>
+                                const percentage =
+                                    total > 0
+                                        ? (obtained / total) * 100
+                                        : 0;
 
-                                    <td>
-                                        <div className="grade-student">
-                                            <div className="student-avatar">
-                                                <GraduationCap size={20} />
+                                return (
+                                    <tr key={grade.grade_id}>
+                                        <td>
+                                            <span className="grade-id">
+                                                #{grade.grade_id}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <div className="grade-student">
+                                                <div className="student-avatar">
+                                                    <GraduationCap size={20} />
+                                                </div>
+
+                                                <div className="student-info">
+                                                    <strong>
+                                                        {grade.student_email ||
+                                                            `Student #${grade.student_id}`}
+                                                    </strong>
+
+                                                    <small>
+                                                        Student ID: {grade.student_id}
+                                                    </small>
+                                                </div>
                                             </div>
+                                        </td>
 
-                                            <div className="student-info">
+                                        <td>
+                                            <div className="grade-course">
                                                 <strong>
-                                                    {grade.student_email ||
-                                                        `Student #${grade.student_id}`}
+                                                    {grade.course_title ||
+                                                        `Course ${grade.course_id}`}
                                                 </strong>
 
                                                 <small>
-                                                    Student ID: {grade.student_id}
+                                                    {grade.course_code || "-"}
                                                 </small>
                                             </div>
-                                        </div>
-                                    </td>
+                                        </td>
 
-                                    <td>
-                                        <div className="grade-course">
+                                        <td>
+                                            <span className="marks-value">
+                                                {total}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span className="marks-value obtained">
+                                                {obtained}
+                                            </span>
+                                        </td>
+
+                                        <td>
                                             <strong>
-                                                {grade.course_title ||
-                                                    `Course ${grade.course_id}`}
+                                                {percentage.toFixed(1)}%
                                             </strong>
+                                        </td>
 
-                                            <small>
-                                                {grade.course_code || "-"}
-                                            </small>
-                                        </div>
-                                    </td>
+                                        <td>
+                                            <span
+                                                className={`grade-letter ${getGradeColor(
+                                                    grade.grade_letter
+                                                )}`}
+                                            >
+                                                {grade.grade_letter || "Not assigned"}
+                                            </span>
+                                        </td>
 
-                                    <td>
-                                        <span className="marks-value">
-                                            {grade.total_marks}
-                                        </span>
-                                    </td>
+                                        <td>
+                                            <span className="grade-feedback">
+                                                {grade.feedback || "No feedback"}
+                                            </span>
+                                        </td>
 
-                                    <td>
-                                        <span className="marks-value obtained">
-                                            {grade.marks_obtained}
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span className="grade-letter">
-                                            {grade.grade_letter || "-"}
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span className="grade-feedback">
-                                            {grade.feedback || "No feedback"}
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <button
-                                            type="button"
-                                            className="grade-edit-btn"
-                                            onClick={() => onEdit(grade)}
-                                            aria-label={`Edit grade ${grade.grade_id}`}
-                                        >
-                                            <Pencil size={15} />
-                                            Edit
-                                        </button>
-                                    </td>
-
-                                </tr>
-                            ))
+                                        <td>
+                                            <button
+                                                type="button"
+                                                className="grade-edit-btn"
+                                                onClick={() => onEdit(grade)}
+                                                aria-label={`Edit grade ${grade.grade_id}`}
+                                            >
+                                                <Pencil size={15} />
+                                                Edit
+                                            </button>
+                                        </td>
+                                    </tr>
+                                );
+                            })
                         ) : (
                             <tr>
-                                <td colSpan={8}>
+                                <td colSpan={9}>
                                     <div className="grade-empty">
                                         <GraduationCap size={35} />
                                         <strong>No grades available</strong>
@@ -142,11 +175,8 @@ const GradeTable: FC<GradeTableProps> = ({
                             </tr>
                         )}
                     </tbody>
-
                 </table>
-
             </div>
-
         </div>
     );
 };

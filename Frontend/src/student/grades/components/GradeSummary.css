@@ -1,0 +1,40 @@
+
+.grade-summary-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.grade-summary-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.grade-summary-card span {
+    display: block;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.grade-summary-card h2 {
+    color: #1e40af;
+    font-size: 28px;
+    margin: 12px 0 8px;
+}
+
+.grade-summary-card p {
+    color: #9ca3af;
+    font-size: 13px;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .grade-summary-container {
+        grid-template-columns: 1fr;
+    }
+}

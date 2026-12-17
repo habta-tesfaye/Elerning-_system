@@ -414,7 +414,7 @@ function AppContent() {
 
 {/* Student Enrollment */}
 <Route path="/student/enrollment" element={<Student.EnrollmentPage />} />
-{/*}
+
 <Route
     path="/student/grades"
     element={<Student.StudentGradesPage />}
@@ -433,7 +433,7 @@ Student Certificates *
 <Route
     path="/student/certificates/:id"
     element={<Student.CertificateDetailsPage />}
-/> */}
+/> 
         {/* 404 Page */}
         <Route
           path="*"

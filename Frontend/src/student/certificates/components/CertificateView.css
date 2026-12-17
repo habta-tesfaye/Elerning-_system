@@ -1,0 +1,216 @@
+
+.certificate-view {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 650px;
+    margin: 20px auto;
+    padding: 45px 55px;
+    position: relative;
+    text-align: center;
+    background: #ffffff;
+    border: 10px double #c49a35;
+    outline: 2px solid #142b4a;
+    outline-offset: -22px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    color: #142b4a;
+}
+
+.certificate-view-header img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.certificate-view-header h2 {
+    margin: 5px 0;
+    font-size: 27px;
+    letter-spacing: 2px;
+    color: #142b4a;
+}
+
+.certificate-view-header p {
+    margin: 8px 0;
+    color: #b38a2e;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.certificate-view-award {
+    margin: 25px 0 15px;
+    color: #c49a35;
+}
+
+.certificate-view h1 {
+    margin: 15px 0;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #142b4a;
+}
+
+.certificate-view-description {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.certificate-view-course {
+    margin: 25px 0 10px;
+    color: #b38a2e;
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.certificate-view-course-code {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.certificate-view-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin: 35px auto;
+}
+
+.certificate-view-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.certificate-view-details span {
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.certificate-view-details strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.certificate-view-signature {
+    width: 230px;
+    margin: 45px auto 20px;
+}
+
+.certificate-view-signature-line {
+    border-top: 1px solid #142b4a;
+    margin-bottom: 10px;
+}
+
+.certificate-view-signature p {
+    margin: 6px 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.certificate-view-footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .certificate-view {
+        min-height: auto;
+        padding: 35px 25px;
+        outline-offset: -14px;
+    }
+
+    .certificate-view-header h2 {
+        font-size: 19px;
+    }
+
+    .certificate-view h1 {
+        font-size: 28px;
+    }
+
+    .certificate-view-course {
+        font-size: 23px;
+    }
+
+    .certificate-view-details {
+        gap: 25px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    .certificate-view {
+        width: 100%;
+        max-width: none;
+        min-height: 175mm;
+        margin: 0;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+.certificate-view-student-name {
+    margin: 25px auto;
+    padding: 10px 15px;
+    max-width: 750px;
+    color: #b38a2e;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    border-bottom: 2px solid #c49a35;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .certificate-view-student-name {
+        font-size: 26px;
+    }
+}
+
+/* Student achievement percentage */
+
+.certificate-view-achievement {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto 8px;
+    padding: 12px 24px;
+    width: fit-content;
+    border: 2px solid #c49a43;
+    border-radius: 8px;
+    background: #fffaf0;
+    color: #263b58;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.certificate-view-achievement svg {
+    color: #c49a43;
+}
+
+.certificate-view-achievement strong {
+    color: #a47724;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* Final examination score */
+
+.certificate-view-marks {
+    margin: 8px 0 18px;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}

@@ -18,7 +18,11 @@ const calculateGrade = (
     obtained: number,
     total: number
 ): string => {
-    if (total <= 0 || obtained < 0 || obtained > total) {
+    if (
+        total <= 0 ||
+        obtained < 0 ||
+        obtained > total
+    ) {
         return "";
     }
 
@@ -50,7 +54,7 @@ const createEmptyGrade = (courseId: number): Grade => ({
     course_code: "",
     total_marks: 100,
     marks_obtained: 0,
-    grade_letter: "",
+    grade_letter: null,
     feedback: ""
 });
 
@@ -61,7 +65,6 @@ function GradeForm({
     onSubmit,
     onCancel
 }: GradeFormProps) {
-
     const [formData, setFormData] = useState<Grade>(
         grade ?? createEmptyGrade(courseId)
     );
@@ -71,13 +74,14 @@ function GradeForm({
     }, [grade, courseId]);
 
     const calculatedGrade = calculateGrade(
-        formData.marks_obtained,
-        formData.total_marks
+        Number(formData.marks_obtained),
+        Number(formData.total_marks)
     );
 
     const percentage =
         formData.total_marks > 0
-            ? (formData.marks_obtained / formData.total_marks) * 100
+            ? (Number(formData.marks_obtained) /
+                Number(formData.total_marks)) * 100
             : 0;
 
     const handleChange = (
@@ -111,7 +115,10 @@ function GradeForm({
     ) => {
         event.preventDefault();
 
-        if (formData.student_id <= 0 || formData.course_id <= 0) {
+        if (
+            formData.student_id <= 0 ||
+            formData.course_id <= 0
+        ) {
             alert("Please enter a valid Student ID and Course ID.");
             return;
         }
@@ -130,15 +137,16 @@ function GradeForm({
             return;
         }
 
+        // Send marks and feedback.
+        // Backend calculates and saves the official letter grade.
         await onSubmit({
             ...formData,
-            grade_letter: calculatedGrade
+            grade_letter: null
         });
     };
 
     return (
         <div className="grade-form-container">
-
             <form className="grade-form" onSubmit={handleSubmit}>
 
                 <div className="grade-form-header">
@@ -156,7 +164,8 @@ function GradeForm({
                         </h2>
 
                         <p>
-                            Enter student marks and calculate the grade automatically.
+                            Enter student marks. The system automatically
+                            calculates and saves the letter grade.
                         </p>
                     </div>
                 </div>
@@ -220,7 +229,9 @@ function GradeForm({
                     </div>
 
                     <div className="grade-form-field">
-                        <label htmlFor="marks_obtained">Obtained Marks</label>
+                        <label htmlFor="marks_obtained">
+                            Obtained Marks
+                        </label>
 
                         <input
                             id="marks_obtained"
@@ -295,7 +306,7 @@ function GradeForm({
                     <button
                         type="submit"
                         className="grade-save-btn"
-                        disabled={saving}
+                        disabled={saving || !calculatedGrade}
                     >
                         <Save size={18} />
 

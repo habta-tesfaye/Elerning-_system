@@ -1,0 +1,120 @@
+
+.grade-table-container {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 30px;
+}
+
+.grade-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.grade-table-heading h2 {
+    color: #1f2937;
+    font-size: 21px;
+    margin: 0;
+}
+
+.grade-table-heading span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.grade-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.student-grade-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.student-grade-table thead {
+    background: #f3f4f6;
+}
+
+.student-grade-table th {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    padding: 15px 12px;
+    white-space: nowrap;
+}
+
+.student-grade-table td {
+    color: #4b5563;
+    font-size: 14px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.student-grade-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.student-grade-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.grade-table-view-link {
+    display: inline-block;
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #eff6ff;
+    transition: background 0.2s ease;
+}
+
+.grade-table-view-link:hover {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.grade-table-empty {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 45px 20px;
+    margin-bottom: 30px;
+}
+
+.grade-table-empty h3 {
+    color: #374151;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.grade-table-empty p {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .grade-table-container {
+        padding: 15px;
+    }
+
+    .grade-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .grade-table-heading h2 {
+        font-size: 18px;
+    }
+}

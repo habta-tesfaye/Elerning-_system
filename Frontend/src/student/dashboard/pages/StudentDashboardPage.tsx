@@ -17,7 +17,7 @@ import {
 
 import "./StudentDashboardPage.css";
 
-// Check that the backend returned valid statistics.
+// Validate statistics received from the backend.
 function validateDashboardData(
     data: StudentDashboardData
 ): boolean {
@@ -47,12 +47,12 @@ function validateDashboardData(
         }
     }
 
-    // Completed courses cannot exceed total enrolled courses.
+    // Completed courses cannot exceed enrolled courses.
     if (data.completedCourses > data.totalCourses) {
         return false;
     }
 
-    // Graded courses cannot exceed total enrolled courses.
+    // Graded courses cannot exceed enrolled courses.
     if (data.gradedCourses > data.totalCourses) {
         return false;
     }
@@ -65,9 +65,10 @@ function StudentDashboardPage() {
     const [stats, setStats] = useState<StudentDashboardData | null>(null);
 
     const [loading, setLoading] = useState(true);
+
     const [error, setError] = useState("");
 
-    // Load real dashboard information from the backend.
+    // Fetch actual student dashboard information.
     const loadDashboard = useCallback(async () => {
 
         try {
@@ -77,7 +78,7 @@ function StudentDashboardPage() {
 
             const data = await getStudentDashboard();
 
-            // Do not display incomplete or invalid information.
+            // Check the backend response.
             if (
                 !data ||
                 typeof data !== "object" ||
@@ -93,7 +94,10 @@ function StudentDashboardPage() {
 
         } catch (err: unknown) {
 
-            console.error("Student dashboard loading error:", err);
+            console.error(
+                "Student dashboard loading error:",
+                err
+            );
 
             setStats(null);
 
@@ -106,6 +110,7 @@ function StudentDashboardPage() {
         } finally {
 
             setLoading(false);
+
         }
 
     }, []);
@@ -126,7 +131,7 @@ function StudentDashboardPage() {
                 {/* Dashboard Header */}
                 <section className="dashboard-header">
 
-                    <div>
+                    <div className="dashboard-header-content">
 
                         <span className="dashboard-eyebrow">
                             STUDENT LEARNING PORTAL
@@ -221,7 +226,7 @@ function StudentDashboardPage() {
 
                         </section>
 
-                        {/* Course Progress */}
+                        {/* Learning Progress */}
                         <section className="dashboard-overview">
 
                             <div className="dashboard-section-heading">
@@ -229,26 +234,11 @@ function StudentDashboardPage() {
                                 <h2>Learning Overview</h2>
 
                                 <p>
-                                    Your course enrollment and completion progress.
+                                    Track your course enrollment and
+                                    academic completion progress.
                                 </p>
 
                             </div>
-
-                            <p>
-                                You are enrolled in{" "}
-                                <strong>{stats.totalCourses}</strong>{" "}
-                                {stats.totalCourses === 1
-                                    ? "course"
-                                    : "courses"}.
-
-                                {" "}You have completed{" "}
-
-                                <strong>{stats.completedCourses}</strong>{" "}
-
-                                {stats.completedCourses === 1
-                                    ? "course."
-                                    : "courses."}
-                            </p>
 
                             <CourseProgress
                                 totalCourses={stats.totalCourses}

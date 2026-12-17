@@ -1,0 +1,124 @@
+
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 260px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.certificate-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.certificate-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    color: #b38a2e;
+    background: #fff8e7;
+    border-radius: 12px;
+}
+
+.certificate-card-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.certificate-card-status.issued {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.certificate-card-status.revoked {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.certificate-card-content h3 {
+    margin: 0 0 8px;
+    color: #142b4a;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.certificate-card-course-code {
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.certificate-card-information {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.certificate-card-information div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #64748b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.certificate-card-information svg {
+    flex-shrink: 0;
+    color: #b38a2e;
+}
+
+.certificate-card-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.certificate-card-view-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 11px 15px;
+    color: #ffffff;
+    background: #142b4a;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.certificate-card-view-button:hover {
+    background: #1e40af;
+}
+
+.certificate-card-view-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .certificate-card {
+        padding: 18px;
+    }
+}

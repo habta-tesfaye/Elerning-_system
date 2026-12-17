@@ -1,0 +1,552 @@
+
+/* =========================================
+   CERTIFICATE DETAILS PAGE
+========================================= */
+
+.certificate-details-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    color: #1e293b;
+    background: #f5f7fb;
+    min-height: 100vh;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.certificate-details-header {
+    margin-bottom: 30px;
+}
+
+.certificate-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: #142b4a;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.certificate-back-link:hover {
+    color: #b38a2e;
+}
+
+.certificate-details-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 800;
+    color: #142b4a;
+}
+
+.certificate-details-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   MAIN CERTIFICATE
+========================================= */
+
+.certificate-details-card {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    margin: 0 auto;
+    padding: 40px 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #ffffff;
+    border: 9px double #c49a35;
+    outline: 2px solid #142b4a;
+    outline-offset: -20px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.10);
+}
+
+/* =========================================
+   UNIVERSITY LOGO
+========================================= */
+
+.certificate-details-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.certificate-details-logo img {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+}
+
+/* =========================================
+   UNIVERSITY NAME
+========================================= */
+
+.certificate-details-school {
+    text-align: center;
+}
+
+.certificate-details-school h2 {
+    margin: 0;
+    color: #142b4a;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.certificate-details-school p {
+    margin: 8px 0 18px;
+    color: #a17b2d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   AWARD ICON
+========================================= */
+
+.certificate-details-award {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 12px 0;
+    color: #c49a35;
+}
+
+/* =========================================
+   CERTIFICATE TITLE
+========================================= */
+
+.certificate-details-title {
+    margin: 8px 0;
+    color: #b38a2e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.certificate-details-description {
+    max-width: 650px;
+    margin: 12px auto;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   STUDENT NAME
+========================================= */
+
+.certificate-details-student-name {
+    width: 90%;
+    max-width: 750px;
+    margin: 18px auto;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #c49a35;
+    color: #142b4a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   COURSE NAME
+========================================= */
+
+.certificate-details-course {
+    margin: 15px 0;
+    color: #a17b2d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.certificate-details-course-code {
+    margin: 5px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   CERTIFICATE INFORMATION
+========================================= */
+
+.certificate-details-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.certificate-details-information div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.certificate-details-information span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.certificate-details-information strong {
+    color: #142b4a;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.certificate-details-information strong.issued {
+    color: #15803d;
+}
+
+.certificate-details-information strong.revoked {
+    color: #dc2626;
+}
+
+/* =========================================
+   AUTHORIZED SIGNATURE
+========================================= */
+
+.certificate-details-signature {
+    width: 220px;
+    margin: 30px auto 15px;
+}
+
+.certificate-signature-line {
+    margin-bottom: 9px;
+    border-top: 1px solid #142b4a;
+}
+
+.certificate-details-signature p {
+    margin: 0;
+    color: #142b4a;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.certificate-details-signature small {
+    display: block;
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* =========================================
+   CERTIFICATE FOOTER
+========================================= */
+
+.certificate-details-footer {
+    width: 85%;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.certificate-details-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 15px;
+}
+
+.certificate-details-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 170px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #142b4a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.certificate-details-actions button:hover:not(:disabled) {
+    background: #24466e;
+    transform: translateY(-2px);
+}
+
+.certificate-details-actions .certificate-print-button {
+    background: #b38a2e;
+}
+
+.certificate-details-actions .certificate-print-button:hover:not(:disabled) {
+    background: #967020;
+}
+
+.certificate-details-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   NOTICE
+========================================= */
+
+.certificate-details-notice {
+    max-width: 850px;
+    margin: 15px auto;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* =========================================
+   LOADING AND ERROR
+========================================= */
+
+.certificate-details-loading,
+.certificate-details-error {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 35px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+.certificate-details-loading {
+    color: #64748b;
+}
+
+.certificate-details-error h2 {
+    color: #dc2626;
+}
+
+.certificate-details-error p {
+    color: #64748b;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .certificate-details-page {
+        padding: 20px 12px;
+    }
+
+    .certificate-details-card {
+        min-height: auto;
+        padding: 35px 25px;
+        outline-offset: -12px;
+    }
+
+    .certificate-details-logo img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .certificate-details-school h2 {
+        font-size: 20px;
+    }
+
+    .certificate-details-title {
+        font-size: 29px;
+    }
+
+    .certificate-details-student-name {
+        font-size: 27px;
+    }
+
+    .certificate-details-course {
+        font-size: 23px;
+    }
+
+    .certificate-details-information {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificate-details-page {
+        padding: 15px 10px;
+    }
+
+    .certificate-details-card {
+        padding: 30px 18px;
+    }
+
+    .certificate-details-title {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .certificate-details-student-name {
+        font-size: 22px;
+    }
+
+    .certificate-details-course {
+        font-size: 19px;
+    }
+
+    .certificate-details-actions {
+        flex-direction: column;
+    }
+
+    .certificate-details-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   ONE-PAGE A4 LANDSCAPE PRINT
+========================================= */
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 8mm;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: auto;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .certificate-details-card,
+    .certificate-details-card * {
+        visibility: visible;
+    }
+
+    .certificate-details-page {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: #ffffff !important;
+    }
+
+    .certificate-details-header,
+    .certificate-details-actions,
+    .certificate-details-notice,
+    .certificate-back-link {
+        display: none !important;
+    }
+
+    .certificate-details-card {
+        position: relative;
+        width: 100%;
+        max-width: none;
+        height: 185mm;
+        min-height: 0;
+        margin: 0;
+        padding: 12mm 15mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        border: 7px double #c49a35;
+        outline: 1px solid #142b4a;
+        outline-offset: -12px;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .certificate-details-logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .certificate-details-school h2 {
+        font-size: 23px;
+    }
+
+    .certificate-details-award {
+        margin: 7px 0;
+    }
+
+    .certificate-details-title {
+        margin: 5px 0;
+        font-size: 35px;
+    }
+
+    .certificate-details-description {
+        margin: 7px auto;
+        font-size: 13px;
+    }
+
+    .certificate-details-student-name {
+        margin: 10px auto;
+        font-size: 28px;
+    }
+
+    .certificate-details-course {
+        margin: 8px 0;
+        font-size: 23px;
+    }
+
+    .certificate-details-information {
+        max-width: 600px;
+        margin: 12px auto;
+        padding: 10px;
+        gap: 10px;
+        background: #ffffff !important;
+    }
+
+    .certificate-details-signature {
+        margin: 15px auto 8px;
+    }
+
+    .certificate-details-footer {
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+}

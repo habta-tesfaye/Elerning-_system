@@ -22,10 +22,10 @@ export { default as TakeExamPage } from "./exams/pages/TakeExamPage";
 
 // Student Enrollment
 export { default as EnrollmentPage } from "./enrollment/pages/EnrollmentPage";
-// // Student Grades
-// export { default as StudentGradesPage } from "./grades/pages/StudentGradesPage";
-// export { default as GradeDetailsPage } from "./grades/pages/GradeDetailsPage";
+// Student Grades
+export { default as StudentGradesPage } from "./grades/pages/StudentGradesPage";
+export { default as GradeDetailsPage } from "./grades/pages/GradeDetailsPage";
 
-// // Student Certificates
-// export { default as StudentCertificatesPage } from "./certificates/pages/StudentCertificatesPage";
-// export { default as CertificateDetailsPage } from "./certificates/pages/CertificateDetailsPage";
+// Student Certificates
+export { default as StudentCertificatesPage } from "./certificates/pages/StudentCertificatesPage";
+export { default as CertificateDetailsPage } from "./certificates/pages/CertificateDetailsPage";
